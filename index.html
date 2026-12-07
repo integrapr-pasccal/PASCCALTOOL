@@ -1021,6 +1021,67 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
   .tv-pop-ok:disabled{opacity:.45;cursor:not-allowed;}
   .tv-pop-cancel{background:var(--page-bg);color:var(--navy);}
 
+
+  /* ---------- Presupuesto FY27 (solo lectura, tabla estilo Excel) ---------- */
+  .fy-top{display:flex;align-items:stretch;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .fy-total-card{
+    flex:1;min-width:280px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 22px;
+  }
+  .fy-total-label{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);}
+  .fy-total-value{font-size:32px;font-weight:800;color:var(--navy);line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+  .fy-total-sub{font-size:12.5px;font-weight:400;color:var(--text-muted);}
+  .fy-top .btn-clear-cascade{align-self:flex-start;margin-top:4px;}
+  .fy-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .fy-scroll{max-height:calc(100vh - 330px);min-height:260px;overflow:auto;position:relative;}
+  .fy-inner{position:relative;min-width:100%;}
+  .fy-head{display:flex;position:sticky;top:0;z-index:3;background:var(--accent);color:#fff;height:46px;}
+  .fy-hcell{
+    flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px 0 16px;
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.18);
+  }
+  .fy-hcell .tv-th-label{overflow:visible;}
+  .fy-body{position:relative;}
+  .fy-row{position:absolute;left:0;display:flex;height:36px;border-bottom:1px solid var(--border);}
+  .fy-row.alt{background:var(--page-bg);}
+  .fy-row:hover{background:var(--surface);}
+  .fy-cell{
+    flex-shrink:0;padding:0 16px;line-height:35px;font-size:13px;font-weight:400;color:var(--text-body);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--border);
+  }
+  .fy-cell.num,.fy-hcell.num{justify-content:flex-end;text-align:right;}
+  .fy-cell.num{font-variant-numeric:tabular-nums;}
+  .fy-hcell.num .tv-th-label{margin-left:auto;}
+  .fy-empty{padding:50px 16px;text-align:center;color:var(--text-muted);font-size:13px;}
+  .fy-popup{z-index:9999;width:290px;}
+  .fy-fly{z-index:10000;width:230px;}
+  .fy-sub{justify-content:space-between;}
+  .fy-addsel{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 4px 0;cursor:pointer;user-select:none;}
+  .fy-addsel input{accent-color:var(--accent);}
+  .fy-modal-back{position:fixed;inset:0;background:rgba(30,39,73,0.45);z-index:10001;display:none;align-items:center;justify-content:center;}
+  .fy-modal-back.open{display:flex;}
+  .fy-modal{
+    background:var(--white);border-radius:var(--radius);box-shadow:0 20px 50px rgba(30,40,90,0.35);
+    width:min(520px,94vw);padding:22px 24px;color:var(--text-body);font-size:13px;
+  }
+  .fy-modal h3{font-size:16px;margin-bottom:6px;}
+  .fy-modal .fy-m-sub{margin-bottom:14px;color:var(--text-muted);}
+  .fy-m-row{display:flex;gap:8px;margin-bottom:10px;}
+  .fy-m-row select,.fy-m-row input[type=text]{
+    border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;font-family:inherit;
+    background:var(--page-bg);color:var(--text-body);min-width:0;
+  }
+  .fy-m-row select{flex:0 0 190px;}
+  .fy-m-row input[type=text]{flex:1;}
+  .fy-m-logic{display:flex;gap:18px;margin:2px 0 10px;font-weight:600;color:var(--navy);}
+  .fy-m-logic label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+  .fy-m-hint{font-size:11.5px;color:var(--text-muted);margin-bottom:6px;}
+  .fy-m-err{color:var(--danger-text);font-weight:600;font-size:12px;min-height:16px;margin-bottom:6px;}
+  .fy-m-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;}
+  .fy-m-actions button{border:none;border-radius:var(--radius-pill);padding:9px 20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .fy-m-ok{background:var(--accent);color:#fff;}
+  .fy-m-cancel{background:var(--page-bg);color:var(--navy);}
+
   .home-layout{display:flex;align-items:stretch;gap:24px;}
   .home-layout .home-card{flex:1;min-width:0;}
   .news-col{
@@ -1456,6 +1517,10 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
       Proyectos
     </div>
+    <div class="nav-item" data-nav="presupuesto_fy27">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+      Presupuesto FY27
+    </div>
     <div class="nav-item" data-nav="minutas">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       Reuniones y Minutas
@@ -1692,6 +1757,34 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             <h2 id="soonTitle">Próximamente</h2>
             <p>Este módulo estará disponible pronto.</p>
+          </div>
+        </div>
+
+        <div id="fyView" style="display:none;">
+          <div class="fy-top">
+            <div class="fy-total-card">
+              <div class="fy-total-label">Presupuesto aprobado FY27 &middot; total de las filas visibles</div>
+              <div class="fy-total-value" id="fyTotal">$0</div>
+              <div class="fy-total-sub" id="fyTotalSub"></div>
+            </div>
+            <button class="btn-clear-cascade" id="fyClearBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="10" cy="10" r="6"/>
+                <line x1="14.5" y1="14.5" x2="20" y2="20"/>
+                <line x1="7.5" y1="7.5" x2="12.5" y2="12.5"/>
+                <line x1="12.5" y1="7.5" x2="7.5" y2="12.5"/>
+              </svg>
+              <span>Limpiar Filtros</span>
+            </button>
+          </div>
+          <div class="fy-wrap">
+            <div class="fy-scroll" id="fyScroll">
+              <div class="fy-inner" id="fyInner">
+                <div class="fy-head" id="fyHead"></div>
+                <div class="fy-body" id="fyBody"></div>
+              </div>
+              <div class="fy-empty" id="fyEmpty" style="display:none;"></div>
+            </div>
           </div>
         </div>
 
@@ -1972,9 +2065,10 @@ const MODULE_DATA = {
   cc_agencias: [],
   cc_catalogos: [],
   pas: [],
-  proyectos: []
+  proyectos: [],
+  presupuesto_fy27: []
 };
-const MODULES = {"inicio": {"label": "Inicio", "viewType": "home", "subLabel": "Bienvenido(a) a PASCCAL"}, "agencias": {"label": "Agencias", "titleLabel": "Nombre de la Entidad", "searchLabel": "Buscar agencia", "searchPlaceholder": "Escriba el nombre de la agencia…", "subLabel": "Busque una entidad para ver su información fiscal", "nameField": "nombre", "idField": "numEntidad", "stripPrefixRegex": "^\\d{7}\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "numEntidad", "label": "Número de Entidad", "kind": "plain", "copyable": true}, {"key": "numUnidad", "label": "Número de Unidad", "kind": "plain", "copyable": true}, {"key": "planFiscal", "label": "Plan Fiscal", "kind": "tag"}, {"key": "faseERP", "label": "Fase en ERP", "kind": "tag", "prefix": "Fase "}, {"key": "fondo111", "label": "Recibe Fondo 111", "kind": "tag"}, {"key": "fondo141", "label": "Recibe Fondo 141", "kind": "tag"}, {"key": "fondoSRF", "label": "Recibe Fondos SRF", "kind": "tag"}, {"key": "fondoFed", "label": "Recibe Fondos Fed.", "kind": "tag"}, {"key": "prifas", "label": "Entidad en PRIFAS", "kind": "tag"}, {"key": "rhum", "label": "Entidad en RHUM", "kind": "tag"}, {"key": "ley73", "label": "Entidad bajo Ley 73", "kind": "tag"}, {"key": "ley8", "label": "Entidad bajo Ley 8", "kind": "tag"}, {"key": "remesa", "label": "Recibe Remesa", "kind": "tag", "noStretch": true}], "textFields": [{"key": "comentario", "label": "Comentario"}], "xlsxFilename": "Agencias.xlsx"}, "fondos": {"label": "Fondos", "titleLabel": "Alias del Fondo", "searchLabel": "Buscar fondo", "searchPlaceholder": "Escriba el nombre o número del fondo…", "subLabel": "Busque un fondo para ver su información", "nameField": "alias", "idField": "fondoNum", "stripPrefixRegex": "^\\d+\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "fondoNum", "label": "Número de Fondo", "kind": "plain", "copyable": true}, {"key": "fondoEPM", "label": "Fondo en EPM", "kind": "tag"}, {"key": "fondoERP", "label": "Fondo en ERP", "kind": "tag", "breakAfter": true}, {"key": "clasifEPM", "label": "Clasificación en EPM", "kind": "tag", "tagClass": "tag-pink"}, {"key": "clasifERP_P1", "label": "Clasificación en ERP (Parent)", "kind": "tag"}, {"key": "clasifERP_C1", "label": "Clasificación en ERP (Child)", "kind": "tag"}], "textFields": [{"key": "leyCreacion", "label": "Ley u Orden de Creación (Original)"}, {"key": "uso", "label": "Uso"}], "xlsxFilename": "Fondos.xlsx"}, "conceptos": {"label": "Conceptos", "viewType": "list", "navGroup": "conceptos", "subLabel": "Listado completo de conceptos presupuestarios", "xlsxFilename": "Conceptos.xlsx", "columns": [{"key": "codigo", "label": "Código"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 10}, "conceptos_conversion": {"label": "Conversión", "parentLabel": "Conceptos", "navGroup": "conceptos", "titleLabel": "Concepto", "searchLabel": "Buscar concepto", "searchPlaceholder": "Escriba o seleccione un concepto…", "subLabel": "Busque un concepto para ver su conversión a ERP", "nameField": "concepto", "idField": "concepto", "searchMetaField": "conversionERP", "showClearFiltersButton": true, "smallFields": [{"key": "conversionERP", "label": "Conversión ERP", "kind": "plain"}], "xlsxFilename": "Conceptos_Conversion.xlsx"}, "objetos_conversion": {"label": "Conversión de Objetos", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "searchLabel": "Buscar objeto", "searchPlaceholder": "Escriba el nombre del objeto…", "subLabel": "Busque un objeto para ver su información de conversión", "nameField": "objeto", "idField": "oracle", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "oracle", "label": "Código ORACLE", "kind": "plain", "copyable": true}, {"key": "prifas", "label": "Código PRIFAS", "kind": "plain", "copyable": true}, {"key": "tipo", "label": "Tipo", "kind": "tag"}], "xlsxFilename": "Conversion_Objetos.xlsx", "showConversionDiagram": true}, "objetos_reglamento49": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "combo", "titleLabel": "Objeto de Gasto", "searchLabel": "Buscar objeto de gasto", "searchPlaceholder": "Escriba el nombre del objeto de gasto…", "subLabel": "Busque un objeto de gasto para ver todas sus combinaciones posibles de concepto", "nameField": "objetoGasto", "idField": "objetoGasto", "searchMetaField": "objetoERP", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "tableViewKey": "objetos_reglamento49_tabla", "smallFields": [{"key": "objeto", "label": "Objeto", "kind": "plain", "copyable": true}, {"key": "objetoERP", "label": "Objeto ERP", "kind": "plain", "copyable": true}], "comboColumns": [{"key": "concepto", "label": "Concepto"}, {"key": "descripcionConcepto", "label": "Descripción"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_reglamento49_tabla": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "pillKey": "objetos_reglamento49", "backKey": "objetos_reglamento49", "viewType": "table", "dataKey": "objetos_reglamento49", "subLabel": "Tabla completa del Reglamento 49 con filtros por columna, como en Excel", "columns": [{"key": "objetoGasto", "label": "Objeto de Gasto", "width": "34%"}, {"key": "objeto", "label": "Objeto", "width": "9%"}, {"key": "objetoERP", "label": "Objeto ERP", "width": "11%"}, {"key": "concepto", "label": "Concepto", "width": "9%"}, {"key": "descripcionConcepto", "label": "Descripción", "width": "37%"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_grupos_jsf": {"label": "Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "subLabel": "Seleccione un objeto y luego un concepto para ver su agrupación JSF", "nameField": "objeto", "idField": "combinacionERP", "stripPrefixRegex": "^$", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "objeto", "level1Label": "Buscar objeto", "level1Placeholder": "Escriba el nombre del objeto…", "level1StripPrefixRegex": "^$", "level1MetaField": "objetoERP", "level2Field": "conceptoDisplay", "level2Label": "Buscar concepto", "level2Placeholder": "Escriba o seleccione un concepto…", "level2PlaceholderDisabled": "Primero seleccione un objeto…"}, "smallFields": [{"key": "tipoJSF", "label": "Tipo JSF", "kind": "plain", "copyable": true}, {"key": "grupoJSF", "label": "Grupo JSF", "kind": "plain", "copyable": true}, {"key": "categoriaJSF", "label": "Categoría JSF", "kind": "plain", "copyable": true}], "xlsxFilename": "Grupos_JSF.xlsx"}, "objetos_grupos_jsf_listado": {"label": "Listado de Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "list", "subLabel": "Listado completo de grupos JSF", "xlsxFilename": "Grupos_JSF_Listado.xlsx", "columns": [{"key": "grupo", "label": "Grupo"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 22}, "cc_agencias": {"label": "Centros de Costo - Agencias", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del centro de costo", "disclaimer": "Este buscador presenta únicamente Centros de Costo específicos de cada entidad, que incluyen Administrativos, Estratégicos y Operacionales.", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agenciaCod"}, {"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "cc_catalogos": {"label": "Catálogos Administrativos y Estratégicos", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del catálogo", "disclaimer": "Este buscador presenta únicamente los Centros de Costo del catálogo Administrativo y Estratégico, que es compartido por todas las agencias.", "resultLabel": "Código Final", "levels": [{"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "pas": {"label": "Programa (PAS)", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del programa", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agencia"}, {"key": "prog", "label": "Programa", "placeholder": "Escriba o seleccione un programa…", "mainField": "progName", "metaField": "prog"}, {"key": "act", "label": "Actividad", "placeholder": "Escriba o seleccione una actividad…", "mainField": "actName", "metaField": "act"}, {"key": "serv", "label": "Servicio", "placeholder": "Escriba o seleccione un servicio…", "mainField": "servName", "metaField": "serv"}], "resultField": "code", "codeSearchNoun": "programa", "disclaimer": "Si busca un programa por el filtro de códigos, tenga en cuenta que si ese programa lo tiene más de una agencia, como el 1001 - Dirección y Administración General, el buscador le mostrará la primera que encuentre.", "xlsxFilename": "PAS.xlsx"}, "proyectos": {"label": "Proyectos", "titleLabel": "Nombre del Proyecto en PRIFAS", "subLabel": "Seleccione una agencia y luego un proyecto para ver su información", "nameField": "nombrePrifas", "idField": "proyectoKey", "stripPrefixRegex": "^$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "agencia", "level1Label": "Buscar agencia", "level1Placeholder": "Escriba el nombre de la agencia…", "level1StripPrefixRegex": "^\\d{7}\\s*-\\s*", "level1MetaField": "numero", "level2Field": "nombrePrifas", "level2Label": "Buscar proyecto", "level2Placeholder": "Escriba el nombre del proyecto…", "level2PlaceholderDisabled": "Primero seleccione una agencia…"}, "smallFields": [{"key": "numeroPrifas", "label": "Número de Proyecto en PRIFAS", "kind": "plain", "copyable": true}, {"key": "convOracle", "label": "Conversión de Oracle", "kind": "plain", "copyable": true}, {"key": "conv6", "label": "Conversión de Seis Dígitos de ORACLE", "kind": "plain", "copyable": true}], "xlsxFilename": "Proyectos.xlsx", "footerDisclaimer": "Este listado contiene únicamente los proyectos que fueron convertidos previo al go-live de INTEGRAPR. Las agencias que hayan creado nuevos proyectos luego del 7 de julio de 2026 no estarán en este listado."}, "minutas": {"label": "Reuniones y Minutas", "viewType": "minutas", "subLabel": "Seleccione un día en el calendario para ver las reuniones y sus minutas"}, "admin": {"label": "Administrador", "viewType": "admin", "subLabel": "Vea, cree, cambie contraseñas o elimine accesos al sistema"}};
+const MODULES = {"inicio": {"label": "Inicio", "viewType": "home", "subLabel": "Bienvenido(a) a PASCCAL"}, "agencias": {"label": "Agencias", "titleLabel": "Nombre de la Entidad", "searchLabel": "Buscar agencia", "searchPlaceholder": "Escriba el nombre de la agencia…", "subLabel": "Busque una entidad para ver su información fiscal", "nameField": "nombre", "idField": "numEntidad", "stripPrefixRegex": "^\\d{7}\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "numEntidad", "label": "Número de Entidad", "kind": "plain", "copyable": true}, {"key": "numUnidad", "label": "Número de Unidad", "kind": "plain", "copyable": true}, {"key": "planFiscal", "label": "Plan Fiscal", "kind": "tag"}, {"key": "faseERP", "label": "Fase en ERP", "kind": "tag", "prefix": "Fase "}, {"key": "fondo111", "label": "Recibe Fondo 111", "kind": "tag"}, {"key": "fondo141", "label": "Recibe Fondo 141", "kind": "tag"}, {"key": "fondoSRF", "label": "Recibe Fondos SRF", "kind": "tag"}, {"key": "fondoFed", "label": "Recibe Fondos Fed.", "kind": "tag"}, {"key": "prifas", "label": "Entidad en PRIFAS", "kind": "tag"}, {"key": "rhum", "label": "Entidad en RHUM", "kind": "tag"}, {"key": "ley73", "label": "Entidad bajo Ley 73", "kind": "tag"}, {"key": "ley8", "label": "Entidad bajo Ley 8", "kind": "tag"}, {"key": "remesa", "label": "Recibe Remesa", "kind": "tag", "noStretch": true}], "textFields": [{"key": "comentario", "label": "Comentario"}], "xlsxFilename": "Agencias.xlsx"}, "fondos": {"label": "Fondos", "titleLabel": "Alias del Fondo", "searchLabel": "Buscar fondo", "searchPlaceholder": "Escriba el nombre o número del fondo…", "subLabel": "Busque un fondo para ver su información", "nameField": "alias", "idField": "fondoNum", "stripPrefixRegex": "^\\d+\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "fondoNum", "label": "Número de Fondo", "kind": "plain", "copyable": true}, {"key": "fondoEPM", "label": "Fondo en EPM", "kind": "tag"}, {"key": "fondoERP", "label": "Fondo en ERP", "kind": "tag", "breakAfter": true}, {"key": "clasifEPM", "label": "Clasificación en EPM", "kind": "tag", "tagClass": "tag-pink"}, {"key": "clasifERP_P1", "label": "Clasificación en ERP (Parent)", "kind": "tag"}, {"key": "clasifERP_C1", "label": "Clasificación en ERP (Child)", "kind": "tag"}], "textFields": [{"key": "leyCreacion", "label": "Ley u Orden de Creación (Original)"}, {"key": "uso", "label": "Uso"}], "xlsxFilename": "Fondos.xlsx"}, "conceptos": {"label": "Conceptos", "viewType": "list", "navGroup": "conceptos", "subLabel": "Listado completo de conceptos presupuestarios", "xlsxFilename": "Conceptos.xlsx", "columns": [{"key": "codigo", "label": "Código"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 10}, "conceptos_conversion": {"label": "Conversión", "parentLabel": "Conceptos", "navGroup": "conceptos", "titleLabel": "Concepto", "searchLabel": "Buscar concepto", "searchPlaceholder": "Escriba o seleccione un concepto…", "subLabel": "Busque un concepto para ver su conversión a ERP", "nameField": "concepto", "idField": "concepto", "searchMetaField": "conversionERP", "showClearFiltersButton": true, "smallFields": [{"key": "conversionERP", "label": "Conversión ERP", "kind": "plain"}], "xlsxFilename": "Conceptos_Conversion.xlsx"}, "objetos_conversion": {"label": "Conversión de Objetos", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "searchLabel": "Buscar objeto", "searchPlaceholder": "Escriba el nombre del objeto…", "subLabel": "Busque un objeto para ver su información de conversión", "nameField": "objeto", "idField": "oracle", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "oracle", "label": "Código ORACLE", "kind": "plain", "copyable": true}, {"key": "prifas", "label": "Código PRIFAS", "kind": "plain", "copyable": true}, {"key": "tipo", "label": "Tipo", "kind": "tag"}], "xlsxFilename": "Conversion_Objetos.xlsx", "showConversionDiagram": true}, "objetos_reglamento49": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "combo", "titleLabel": "Objeto de Gasto", "searchLabel": "Buscar objeto de gasto", "searchPlaceholder": "Escriba el nombre del objeto de gasto…", "subLabel": "Busque un objeto de gasto para ver todas sus combinaciones posibles de concepto", "nameField": "objetoGasto", "idField": "objetoGasto", "searchMetaField": "objetoERP", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "tableViewKey": "objetos_reglamento49_tabla", "smallFields": [{"key": "objeto", "label": "Objeto", "kind": "plain", "copyable": true}, {"key": "objetoERP", "label": "Objeto ERP", "kind": "plain", "copyable": true}], "comboColumns": [{"key": "concepto", "label": "Concepto"}, {"key": "descripcionConcepto", "label": "Descripción"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_reglamento49_tabla": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "pillKey": "objetos_reglamento49", "backKey": "objetos_reglamento49", "viewType": "table", "dataKey": "objetos_reglamento49", "subLabel": "Tabla completa del Reglamento 49 con filtros por columna, como en Excel", "columns": [{"key": "objetoGasto", "label": "Objeto de Gasto", "width": "34%"}, {"key": "objeto", "label": "Objeto", "width": "9%"}, {"key": "objetoERP", "label": "Objeto ERP", "width": "11%"}, {"key": "concepto", "label": "Concepto", "width": "9%"}, {"key": "descripcionConcepto", "label": "Descripción", "width": "37%"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_grupos_jsf": {"label": "Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "subLabel": "Seleccione un objeto y luego un concepto para ver su agrupación JSF", "nameField": "objeto", "idField": "combinacionERP", "stripPrefixRegex": "^$", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "objeto", "level1Label": "Buscar objeto", "level1Placeholder": "Escriba el nombre del objeto…", "level1StripPrefixRegex": "^$", "level1MetaField": "objetoERP", "level2Field": "conceptoDisplay", "level2Label": "Buscar concepto", "level2Placeholder": "Escriba o seleccione un concepto…", "level2PlaceholderDisabled": "Primero seleccione un objeto…"}, "smallFields": [{"key": "tipoJSF", "label": "Tipo JSF", "kind": "plain", "copyable": true}, {"key": "grupoJSF", "label": "Grupo JSF", "kind": "plain", "copyable": true}, {"key": "categoriaJSF", "label": "Categoría JSF", "kind": "plain", "copyable": true}], "xlsxFilename": "Grupos_JSF.xlsx"}, "objetos_grupos_jsf_listado": {"label": "Listado de Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "list", "subLabel": "Listado completo de grupos JSF", "xlsxFilename": "Grupos_JSF_Listado.xlsx", "columns": [{"key": "grupo", "label": "Grupo"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 22}, "cc_agencias": {"label": "Centros de Costo - Agencias", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del centro de costo", "disclaimer": "Este buscador presenta únicamente Centros de Costo específicos de cada entidad, que incluyen Administrativos, Estratégicos y Operacionales.", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agenciaCod"}, {"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "cc_catalogos": {"label": "Catálogos Administrativos y Estratégicos", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del catálogo", "disclaimer": "Este buscador presenta únicamente los Centros de Costo del catálogo Administrativo y Estratégico, que es compartido por todas las agencias.", "resultLabel": "Código Final", "levels": [{"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "pas": {"label": "Programa (PAS)", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del programa", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agencia"}, {"key": "prog", "label": "Programa", "placeholder": "Escriba o seleccione un programa…", "mainField": "progName", "metaField": "prog"}, {"key": "act", "label": "Actividad", "placeholder": "Escriba o seleccione una actividad…", "mainField": "actName", "metaField": "act"}, {"key": "serv", "label": "Servicio", "placeholder": "Escriba o seleccione un servicio…", "mainField": "servName", "metaField": "serv"}], "resultField": "code", "codeSearchNoun": "programa", "disclaimer": "Si busca un programa por el filtro de códigos, tenga en cuenta que si ese programa lo tiene más de una agencia, como el 1001 - Dirección y Administración General, el buscador le mostrará la primera que encuentre.", "xlsxFilename": "PAS.xlsx"}, "proyectos": {"label": "Proyectos", "titleLabel": "Nombre del Proyecto en PRIFAS", "subLabel": "Seleccione una agencia y luego un proyecto para ver su información", "nameField": "nombrePrifas", "idField": "proyectoKey", "stripPrefixRegex": "^$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "agencia", "level1Label": "Buscar agencia", "level1Placeholder": "Escriba el nombre de la agencia…", "level1StripPrefixRegex": "^\\d{7}\\s*-\\s*", "level1MetaField": "numero", "level2Field": "nombrePrifas", "level2Label": "Buscar proyecto", "level2Placeholder": "Escriba el nombre del proyecto…", "level2PlaceholderDisabled": "Primero seleccione una agencia…"}, "smallFields": [{"key": "numeroPrifas", "label": "Número de Proyecto en PRIFAS", "kind": "plain", "copyable": true}, {"key": "convOracle", "label": "Conversión de Oracle", "kind": "plain", "copyable": true}, {"key": "conv6", "label": "Conversión de Seis Dígitos de ORACLE", "kind": "plain", "copyable": true}], "xlsxFilename": "Proyectos.xlsx", "footerDisclaimer": "Este listado contiene únicamente los proyectos que fueron convertidos previo al go-live de INTEGRAPR. Las agencias que hayan creado nuevos proyectos luego del 7 de julio de 2026 no estarán en este listado."}, "presupuesto_fy27": {"label": "Presupuesto FY27", "viewType": "fy27", "subLabel": "Presupuesto aprobado FY27 (solo consulta). Filtre cada columna igual que en Excel"}, "minutas": {"label": "Reuniones y Minutas", "viewType": "minutas", "subLabel": "Seleccione un día en el calendario para ver las reuniones y sus minutas"}, "admin": {"label": "Administrador", "viewType": "admin", "subLabel": "Vea, cree, cambie contraseñas o elimine accesos al sistema"}};
 const SUPABASE_URL = 'https://ezfhlucdojapxipxqrec.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_x_3MN2c3zil-cVntA03nDw_-K18Dzps'; /* clave pública (anon): sin sesión no da acceso a nada */
 const NAV_GROUPS = {
@@ -2949,6 +3043,573 @@ document.getElementById('tvClearBtn').addEventListener('click', ()=>{
   tvState.filters = {}; tvState.sort = null; closeTvPopup(); tvRenderTable();
 });
 
+/* ---------- Presupuesto FY27 (solo lectura) ----------
+   Tabla estilo Excel sobre ~12,700 filas. Los datos llegan de Supabase codificados
+   con diccionario: {cols, dict:[5 listas de textos], rows:[[i,j,k,l,m,monto],...]}.
+   Cada columna admite: ordenar, lista de valores con búsqueda y casillas, filtros
+   de texto / número (incluye Entre, Diez mejores, Superior/Inferior al promedio y
+   Filtro personalizado con Y / O). Los filtros de varias columnas se combinan (Y) y
+   la lista de valores de cada columna solo muestra lo que dejan pasar las OTRAS
+   columnas, igual que Excel. El total de arriba suma "Aprobado" de las filas visibles. */
+const FY_COLS = [
+  {label:'Agencia', type:'text'},
+  {label:'Fondo', type:'text'},
+  {label:'Programa', type:'text'},
+  {label:'Concepto', type:'text'},
+  {label:'Objetos de Gasto', type:'text'},
+  {label:'Aprobado', type:'num'}
+];
+const FY_ROW_H = 36;
+const FY_HEAD_H = 46;
+const fy = {
+  src:null, built:false, n:0, dict:[[],[],[],[],[]], codes:[], amt:new Float64Array(0), rank:[], widths:[],
+  filters:{}, sort:null, masks:[], numTest:null, view:new Int32Array(0), total:0, grand:0,
+  popupCol:null, sel:null, values:[], backup:null, search:''
+};
+const fyPopup = document.createElement('div');
+fyPopup.className = 'tv-popup fy-popup';
+document.body.appendChild(fyPopup);
+const fyFly = document.createElement('div');
+fyFly.className = 'tv-popup fy-fly';
+document.body.appendChild(fyFly);
+const fyModalBack = document.createElement('div');
+fyModalBack.className = 'fy-modal-back';
+document.body.appendChild(fyModalBack);
+
+function fyMoney(v){
+  const s = Math.abs(v).toLocaleString('en-US', {maximumFractionDigits:2});
+  return (v < 0 ? '-' : '') + '$' + s;
+}
+function fyLabel(ci, v){
+  if(FY_COLS[ci].type === 'num') return fyMoney(v);
+  const s = fy.dict[ci][v];
+  return s === '' ? '(Vacías)' : s;
+}
+
+/* ----- carga / decodificación ----- */
+function fyLoad(){
+  const d = MODULE_DATA.presupuesto_fy27;
+  const blk = (Array.isArray(d) && d[0] && Array.isArray(d[0].rows) && Array.isArray(d[0].dict)) ? d[0] : null;
+  if(fy.built && fy.src === blk) return;
+  fy.built = true; fy.src = blk;
+  fy.filters = {}; fy.sort = null; fy.popupCol = null;
+  if(!blk){
+    fy.n = 0; fy.dict = [[],[],[],[],[]]; fy.codes = []; fy.amt = new Float64Array(0);
+    fy.rank = []; fy.widths = FY_COLS.map(()=>150); fy.grand = 0;
+    return;
+  }
+  const n = blk.rows.length;
+  fy.n = n; fy.dict = blk.dict;
+  fy.codes = [0,1,2,3,4].map(()=> new Int32Array(n));
+  fy.amt = new Float64Array(n);
+  let sum = 0;
+  for(let i=0;i<n;i++){
+    const r = blk.rows[i];
+    for(let c=0;c<5;c++) fy.codes[c][i] = r[c];
+    fy.amt[i] = r[5]; sum += r[5];
+  }
+  fy.grand = Math.round(sum*100)/100;
+  fy.rank = fy.dict.map(arr=>{
+    const idx = arr.map((_,i)=>i).sort((a,b)=> arr[a].localeCompare(arr[b], 'es', {numeric:true}));
+    const rk = new Int32Array(arr.length);
+    idx.forEach((code,pos)=>{ rk[code] = pos; });
+    return rk;
+  });
+  fyComputeWidths();
+}
+function fyComputeWidths(){
+  let ctx = null;
+  try{
+    const cv = document.createElement('canvas');
+    ctx = cv.getContext ? cv.getContext('2d') : null;
+  }catch(e){ ctx = null; }
+  const meas = (s, bold)=>{
+    if(ctx){ ctx.font = (bold ? '800 11.5px' : '400 13px') + ' Inter, system-ui, sans-serif'; return ctx.measureText(s).width; }
+    return s.length * (bold ? 8.2 : 7.1);
+  };
+  let maxAmt = 0;
+  for(let i=0;i<fy.n;i++){ const a = Math.abs(fy.amt[i]); if(a > maxAmt) maxAmt = a; }
+  fy.widths = FY_COLS.map((c,ci)=>{
+    let mx = 0;
+    if(c.type === 'text') fy.dict[ci].forEach(s=>{ const w = meas(s, false); if(w > mx) mx = w; });
+    else mx = meas(fyMoney(maxAmt), false);
+    const head = meas(c.label.toUpperCase(), true) + 66;
+    return Math.ceil(Math.max(mx + 34, head, 110));
+  });
+}
+
+/* ----- motor de filtros ----- */
+function fyWildToRe(p){
+  const esc1 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let out = '';
+  for(let i=0;i<p.length;i++){
+    const ch = p[i];
+    if(ch === '~' && i+1 < p.length){ out += esc1(p[++i]); }
+    else if(ch === '*') out += '[\\s\\S]*';
+    else if(ch === '?') out += '[\\s\\S]';
+    else out += esc1(ch);
+  }
+  return out;
+}
+function fyParseNum(s){
+  const t = String(s == null ? '' : s).replace(/[$\s]/g, '').replace(/,/g, '');
+  if(t === '') return NaN;
+  return Number(t);
+}
+function fyCondFn(ci, c){
+  if(FY_COLS[ci].type === 'num'){
+    const a = fyParseNum(c.a);
+    switch(c.op){
+      case 'eq': return x => x === a;
+      case 'ne': return x => x !== a;
+      case 'gt': return x => x > a;
+      case 'ge': return x => x >= a;
+      case 'lt': return x => x < a;
+      case 'le': return x => x <= a;
+    }
+    return () => true;
+  }
+  const body = fyWildToRe(String(c.a));
+  const pre = {eq:'^',ne:'^',begins:'^',notbegins:'^',ends:'',notends:'',contains:'',notcontains:''}[c.op];
+  const suf = {eq:'$',ne:'$',begins:'',notbegins:'',ends:'$',notends:'$',contains:'',notcontains:''}[c.op];
+  const re = new RegExp(pre + body + suf, 'i');
+  const neg = c.op === 'ne' || c.op === 'notbegins' || c.op === 'notends' || c.op === 'notcontains';
+  const list = fy.dict[ci];
+  return code => re.test(list[code]) !== neg;
+}
+function fyBuildTester(ci, f){
+  if(f.kind === 'set') return x => f.vals.has(x);
+  if(f.kind === 'cond'){
+    const t1 = fyCondFn(ci, f.c1);
+    if(!f.c2) return t1;
+    const t2 = fyCondFn(ci, f.c2);
+    return f.logic === 'or' ? (x => t1(x) || t2(x)) : (x => t1(x) && t2(x));
+  }
+  if(f.kind === 'top'){ const th = f._th; return f.dir === 'top' ? (x => x >= th) : (x => x <= th); }
+  if(f.kind === 'avg'){ const m = f._mean; return f.dir === 'above' ? (x => x > m) : (x => x < m); }
+  return () => true;
+}
+function fyPrepDynamic(f, masks){
+  const vals = [];
+  for(let i=0;i<fy.n;i++){
+    let ok = true;
+    for(let c=0;c<5;c++){ if(masks[c] && !masks[c][fy.codes[c][i]]){ ok = false; break; } }
+    if(ok) vals.push(fy.amt[i]);
+  }
+  if(f.kind === 'avg'){
+    f._mean = vals.length ? vals.reduce((a,b)=>a+b, 0) / vals.length : NaN;
+    return;
+  }
+  if(!vals.length){ f._th = NaN; return; }
+  vals.sort((a,b)=> f.dir === 'top' ? b - a : a - b);
+  let k = f.unit === 'percent' ? Math.max(1, Math.floor(vals.length * f.n / 100)) : Math.min(f.n, vals.length);
+  k = Math.max(1, Math.min(k, vals.length));
+  f._th = vals[k-1];
+}
+function fyRecalc(){
+  const masks = [];
+  for(let c=0;c<5;c++){
+    const f = fy.filters[c];
+    if(!f){ masks.push(null); continue; }
+    const t = fyBuildTester(c, f);
+    const arr = new Uint8Array(fy.dict[c].length);
+    for(let k=0;k<arr.length;k++) arr[k] = t(k) ? 1 : 0;
+    masks.push(arr);
+  }
+  fy.masks = masks;
+  const fn = fy.filters[5];
+  if(fn && (fn.kind === 'top' || fn.kind === 'avg')) fyPrepDynamic(fn, masks);
+  fy.numTest = fn ? fyBuildTester(5, fn) : null;
+  const view = new Int32Array(fy.n);
+  let m = 0, total = 0;
+  for(let i=0;i<fy.n;i++){
+    let ok = true;
+    for(let c=0;c<5;c++){ if(masks[c] && !masks[c][fy.codes[c][i]]){ ok = false; break; } }
+    if(ok && fy.numTest && !fy.numTest(fy.amt[i])) ok = false;
+    if(ok){ view[m++] = i; total += fy.amt[i]; }
+  }
+  let v = view.subarray(0, m);
+  if(fy.sort){
+    const {ci, dir} = fy.sort;
+    const idx = Array.from(v);
+    if(ci === 5) idx.sort((a,b)=> dir * (fy.amt[a] - fy.amt[b]) || a - b);
+    else {
+      const rk = fy.rank[ci], cd = fy.codes[ci];
+      idx.sort((a,b)=> dir * (rk[cd[a]] - rk[cd[b]]) || a - b);
+    }
+    v = Int32Array.from(idx);
+  }
+  fy.view = v;
+  fy.total = Math.round(total*100)/100;
+}
+/* filas que pasan todos los filtros MENOS el de la columna ci (para la lista de valores) */
+function fyPassesExcept(i, ci){
+  for(let c=0;c<5;c++){
+    if(c === ci) continue;
+    const mk = fy.masks[c];
+    if(mk && !mk[fy.codes[c][i]]) return false;
+  }
+  if(ci !== 5 && fy.numTest && !fy.numTest(fy.amt[i])) return false;
+  return true;
+}
+
+/* ----- pintado ----- */
+const fyEl = {
+  total:()=>document.getElementById('fyTotal'), sub:()=>document.getElementById('fyTotalSub'),
+  head:()=>document.getElementById('fyHead'), body:()=>document.getElementById('fyBody'),
+  scroll:()=>document.getElementById('fyScroll'), inner:()=>document.getElementById('fyInner'),
+  empty:()=>document.getElementById('fyEmpty')
+};
+function fyRenderAll(){
+  fyRecalc();
+  fyEl.total().textContent = fyMoney(fy.total);
+  const filtered = fy.view.length !== fy.n;
+  fyEl.sub().textContent = 'Mostrando ' + fy.view.length.toLocaleString('en-US') + ' de ' + fy.n.toLocaleString('en-US') + ' registros'
+    + (filtered ? ' · Total general sin filtros: ' + fyMoney(fy.grand) : '');
+  const totalW = fy.widths.reduce((a,b)=>a+b, 0);
+  fyEl.inner().style.width = totalW + 'px';
+  fyEl.head().innerHTML = FY_COLS.map((c,ci)=>{
+    const active = !!fy.filters[ci];
+    const s = fy.sort && fy.sort.ci === ci ? (fy.sort.dir === 1 ? ' ▲' : ' ▼') : '';
+    return '<div class="fy-hcell' + (c.type === 'num' ? ' num' : '') + '" style="width:' + fy.widths[ci] + 'px">'
+      + '<span class="tv-th-label">' + esc(c.label) + '<span class="tv-sort-ind">' + s + '</span></span>'
+      + '<button class="tv-filter-btn' + (active ? ' active' : '') + '" type="button" data-fy-col="' + ci + '" title="Filtrar" aria-label="Filtrar ' + esc(c.label) + '">' + TV_FILTER_ICON + '</button></div>';
+  }).join('');
+  fyEl.head().querySelectorAll('[data-fy-col]').forEach(btn=>{
+    btn.addEventListener('click', e=>{ e.stopPropagation(); fyOpenPopup(parseInt(btn.dataset.fyCol, 10), btn); });
+  });
+  fyEl.body().style.height = (fy.view.length * FY_ROW_H) + 'px';
+  const emptyEl = fyEl.empty();
+  if(!fy.n){
+    emptyEl.style.display = 'block';
+    emptyEl.textContent = 'Aún no se han cargado los datos de Presupuesto FY27.';
+  } else if(!fy.view.length){
+    emptyEl.style.display = 'block';
+    emptyEl.textContent = 'Ninguna fila coincide con los filtros.';
+  } else emptyEl.style.display = 'none';
+  fyRenderRows();
+}
+function fyRenderRows(){
+  const sc = fyEl.scroll(), body = fyEl.body();
+  const H = sc.clientHeight || 600;
+  const first = Math.max(0, Math.floor((sc.scrollTop - FY_HEAD_H) / FY_ROW_H) - 6);
+  const last = Math.min(fy.view.length, first + Math.ceil(H / FY_ROW_H) + 14);
+  const tw = fy.widths.reduce((a,b)=>a+b, 0);
+  let html = '';
+  for(let p=first;p<last;p++){
+    const i = fy.view[p];
+    html += '<div class="fy-row' + (p % 2 ? ' alt' : '') + '" style="top:' + (p * FY_ROW_H) + 'px;width:' + tw + 'px">';
+    for(let c=0;c<5;c++){
+      const t = fy.dict[c][fy.codes[c][i]];
+      html += '<div class="fy-cell" style="width:' + fy.widths[c] + 'px" title="' + esc(t) + '">' + esc(t) + '</div>';
+    }
+    const money = fyMoney(fy.amt[i]);
+    html += '<div class="fy-cell num" style="width:' + fy.widths[5] + 'px" title="' + money + '">' + money + '</div></div>';
+  }
+  body.innerHTML = html;
+}
+
+/* ----- ventana de filtro de columna ----- */
+function fyClosePopup(){
+  fyPopup.classList.remove('open'); fyFly.classList.remove('open');
+  fy.popupCol = null;
+}
+function fyCloseFly(){ fyFly.classList.remove('open'); }
+function fyOpenPopup(ci, btn){
+  if(fy.popupCol === ci){ fyClosePopup(); return; }
+  fyCloseFly();
+  const col = FY_COLS[ci];
+  fy.popupCol = ci; fy.backup = null; fy.search = '';
+  let values;
+  if(col.type === 'text'){
+    const seen = new Uint8Array(fy.dict[ci].length);
+    for(let i=0;i<fy.n;i++) if(fyPassesExcept(i, ci)) seen[fy.codes[ci][i]] = 1;
+    values = [];
+    seen.forEach((s,code)=>{ if(s) values.push(code); });
+    const rk = fy.rank[ci];
+    values.sort((a,b)=> rk[a] - rk[b]);
+  } else {
+    const set = new Set();
+    for(let i=0;i<fy.n;i++) if(fyPassesExcept(i, ci)) set.add(fy.amt[i]);
+    values = Array.from(set).sort((a,b)=> a - b);
+  }
+  fy.values = values;
+  const cur = fy.filters[ci];
+  if(cur){
+    const t = fyBuildTester(ci, cur);
+    fy.sel = new Set(values.filter(v => t(v)));
+  } else fy.sel = new Set(values);
+  const isNum = col.type === 'num';
+  fyPopup.innerHTML =
+    '<button class="tv-pop-btn" type="button" data-act="asc">↑ ' + (isNum ? 'Ordenar de menor a mayor' : 'Ordenar de A a Z') + '</button>' +
+    '<button class="tv-pop-btn" type="button" data-act="desc">↓ ' + (isNum ? 'Ordenar de mayor a menor' : 'Ordenar de Z a A') + '</button>' +
+    '<div class="tv-pop-sep"></div>' +
+    '<button class="tv-pop-btn" type="button" data-act="clear" ' + (cur ? '' : 'disabled') + '>✕ Borrar filtro de "' + esc(col.label) + '"</button>' +
+    '<button class="tv-pop-btn fy-sub" type="button" data-act="fly"><span>' + (isNum ? 'Filtros de número' : 'Filtros de texto') + '</span><span>›</span></button>' +
+    '<div class="tv-pop-sep"></div>' +
+    '<input class="tv-pop-search" type="text" placeholder="Buscar…" autocomplete="off">' +
+    '<div class="tv-pop-list"></div>' +
+    '<label class="fy-addsel" style="display:none;"><input type="checkbox" data-addsel="1"><span>Agregar selección actual al filtro</span></label>' +
+    '<div class="tv-pop-actions">' +
+      '<button class="tv-pop-cancel" type="button" data-act="cancel">Cancelar</button>' +
+      '<button class="tv-pop-ok" type="button" data-act="ok">Aceptar</button>' +
+    '</div>';
+  const r = btn.getBoundingClientRect();
+  fyPopup.style.left = Math.max(8, Math.min(r.left - 230, window.innerWidth - 306)) + 'px';
+  fyPopup.style.top = Math.max(8, Math.min(r.bottom + 6, window.innerHeight - 520)) + 'px';
+  fyPopup.classList.add('open');
+  fyRenderPopupList();
+  const si = fyPopup.querySelector('.tv-pop-search');
+  si.addEventListener('input', ()=> fyOnSearch(si.value));
+  si.focus();
+}
+function fyVisibleValues(){
+  const q = fy.search.trim().toLowerCase();
+  if(!q) return fy.values;
+  const ci = fy.popupCol;
+  return fy.values.filter(v => fyLabel(ci, v).toLowerCase().includes(q) || (FY_COLS[ci].type === 'num' && String(v).includes(q)));
+}
+function fyOnSearch(q){
+  fy.search = q;
+  const addBox = fyPopup.querySelector('[data-addsel]');
+  if(q.trim()){
+    if(!fy.backup) fy.backup = new Set(fy.sel);
+    fy.sel = new Set(fyVisibleValues());
+    fyPopup.querySelector('.fy-addsel').style.display = 'flex';
+    if(addBox && addBox.checked) fy.backup.forEach(v => fy.sel.add(v));
+  } else {
+    if(fy.backup){ fy.sel = fy.backup; fy.backup = null; }
+    fyPopup.querySelector('.fy-addsel').style.display = 'none';
+    if(addBox) addBox.checked = false;
+  }
+  fyRenderPopupList();
+}
+function fyRenderPopupList(){
+  const ci = fy.popupCol;
+  const vis = fyVisibleValues();
+  const list = fyPopup.querySelector('.tv-pop-list');
+  const q = fy.search.trim();
+  const allChecked = vis.length > 0 && vis.every(v => fy.sel.has(v));
+  const some = vis.some(v => fy.sel.has(v));
+  const CAP = 400; /* la lista pinta máx. 400 casillas a la vez; el buscador acota el resto */
+  const shown = vis.slice(0, CAP);
+  let html = '<label class="tv-pop-item"><input type="checkbox" data-all="1" ' + (allChecked ? 'checked' : '') + '><span><b>(Seleccionar todo' + (q ? ' los resultados' : '') + ')</b></span></label>';
+  html += shown.length
+    ? shown.map((v,i)=> '<label class="tv-pop-item"><input type="checkbox" data-i="' + i + '" ' + (fy.sel.has(v) ? 'checked' : '') + '><span title="' + esc(fyLabel(ci, v)) + '">' + esc(fyLabel(ci, v)) + '</span></label>').join('')
+    : '<div class="tv-pop-none">Sin coincidencias</div>';
+  if(vis.length > CAP) html += '<div class="tv-pop-none">…y ' + (vis.length - CAP) + ' más. Use el buscador para acotar.</div>';
+  list.innerHTML = html;
+  const allBox = list.querySelector('[data-all]');
+  allBox.indeterminate = some && !allChecked;
+  allBox.addEventListener('change', ()=>{
+    vis.forEach(v => allBox.checked ? fy.sel.add(v) : fy.sel.delete(v));
+    fyRenderPopupList();
+  });
+  list.querySelectorAll('[data-i]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const v = shown[parseInt(cb.dataset.i, 10)];
+      cb.checked ? fy.sel.add(v) : fy.sel.delete(v);
+      const n = vis.filter(x => fy.sel.has(x)).length;
+      allBox.checked = n === vis.length; allBox.indeterminate = n > 0 && n < vis.length;
+      fyUpdateOk();
+    });
+  });
+  fyUpdateOk();
+}
+function fyUpdateOk(){
+  const ok = fyPopup.querySelector('.tv-pop-ok');
+  if(ok) ok.disabled = fy.sel.size === 0;
+}
+function fyApplyFilter(ci, f){
+  if(f) fy.filters[ci] = f; else delete fy.filters[ci];
+  fyClosePopup();
+  fyEl.scroll().scrollTop = 0;
+  fyRenderAll();
+}
+const FY_TEXT_OPS = [
+  ['eq','es igual a'],['ne','no es igual a'],['begins','comienza por'],['notbegins','no comienza por'],
+  ['ends','termina con'],['notends','no termina con'],['contains','contiene'],['notcontains','no contiene']
+];
+const FY_NUM_OPS = [
+  ['eq','es igual a'],['ne','no es igual a'],['gt','es mayor que'],['ge','es mayor o igual que'],
+  ['lt','es menor que'],['le','es menor o igual que']
+];
+function fyOpenFly(ci, anchor){
+  const isNum = FY_COLS[ci].type === 'num';
+  const items = isNum
+    ? [['eq','Es igual a…'],['ne','No es igual a…'],['gt','Mayor que…'],['ge','Mayor o igual que…'],['lt','Menor que…'],['le','Menor o igual que…'],['between','Entre…'],['top','Diez mejores…'],['above','Superior al promedio'],['below','Inferior al promedio'],['custom','Filtro personalizado…']]
+    : [['eq','Es igual a…'],['ne','No es igual a…'],['begins','Comienza por…'],['ends','Termina con…'],['contains','Contiene…'],['notcontains','No contiene…'],['custom','Filtro personalizado…']];
+  fyFly.innerHTML = items.map(([k,l])=> '<button class="tv-pop-btn" type="button" data-fly="' + k + '">' + esc(l) + '</button>').join('');
+  const pr = fyPopup.getBoundingClientRect();
+  const left = pr.right + 232 < window.innerWidth ? pr.right + 4 : Math.max(8, pr.left - 234);
+  fyFly.style.left = left + 'px';
+  const ar = anchor.getBoundingClientRect();
+  fyFly.style.top = Math.max(8, Math.min(ar.top - 6, window.innerHeight - 440)) + 'px';
+  fyFly.classList.add('open');
+}
+fyFly.addEventListener('click', e=>{
+  e.stopPropagation();
+  const b = e.target.closest('[data-fly]');
+  if(!b) return;
+  const ci = fy.popupCol;
+  const k = b.dataset.fly;
+  if(ci === null) return;
+  if(k === 'above' || k === 'below'){ fyApplyFilter(ci, {kind:'avg', dir:k}); return; }
+  if(k === 'top'){ fyOpenTopDialog(ci); return; }
+  if(k === 'between') fyOpenCustom(ci, {op1:'ge', op2:'le', logic:'and'});
+  else if(k === 'custom') fyOpenCustom(ci, null);
+  else fyOpenCustom(ci, {op1:k});
+});
+fyPopup.addEventListener('click', e=>{
+  e.stopPropagation();
+  const act = e.target.closest('[data-act]');
+  if(!act) return;
+  const ci = fy.popupCol;
+  const a = act.dataset.act;
+  if(a === 'asc' || a === 'desc'){
+    fy.sort = {ci, dir: a === 'asc' ? 1 : -1};
+    fyClosePopup(); fyEl.scroll().scrollTop = 0; fyRenderAll();
+  } else if(a === 'clear'){
+    fyApplyFilter(ci, null);
+  } else if(a === 'fly'){
+    fyOpenFly(ci, act);
+  } else if(a === 'cancel'){
+    fyClosePopup();
+  } else if(a === 'ok'){
+    if(fy.sel.size === 0) return;
+    if(fy.sel.size === fy.values.length) fyApplyFilter(ci, null);
+    else fyApplyFilter(ci, {kind:'set', vals:new Set(fy.sel)});
+  }
+});
+fyPopup.addEventListener('change', e=>{
+  if(e.target && e.target.dataset && e.target.dataset.addsel){
+    if(!fy.backup) return;
+    if(e.target.checked) fy.backup.forEach(v => fy.sel.add(v));
+    else { fy.sel = new Set(fyVisibleValues()); }
+    fyRenderPopupList();
+  }
+});
+fyPopup.addEventListener('mouseover', e=>{
+  const b = e.target.closest('[data-act]');
+  if(!b) return;
+  if(b.dataset.act === 'fly') fyOpenFly(fy.popupCol, b); else fyCloseFly();
+});
+
+/* ----- diálogo "Autofiltro personalizado" ----- */
+function fyCloseModal(){ fyModalBack.classList.remove('open'); fyModalBack.innerHTML = ''; }
+function fyOptsHtml(ops, sel){
+  return ops.map(([k,l])=> '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(l) + '</option>').join('');
+}
+function fyOpenCustom(ci, preset){
+  const col = FY_COLS[ci], isNum = col.type === 'num';
+  const ops = isNum ? FY_NUM_OPS : FY_TEXT_OPS;
+  let p = preset;
+  const cur = fy.filters[ci];
+  if(!p && cur && cur.kind === 'cond'){
+    p = {op1:cur.c1.op, a1:cur.c1.a, op2:cur.c2 ? cur.c2.op : null, a2:cur.c2 ? cur.c2.a : '', logic:cur.logic};
+  }
+  p = p || {op1:'eq'};
+  const op2 = p.op2 || ops[0][0];
+  fyClosePopup();
+  fyModalBack.innerHTML =
+    '<div class="fy-modal" role="dialog" aria-label="Autofiltro personalizado">' +
+      '<h3>Autofiltro personalizado</h3>' +
+      '<div class="fy-m-sub">Mostrar las filas en las cuales <b>' + esc(col.label) + '</b>:</div>' +
+      '<div class="fy-m-row"><select id="fyOp1">' + fyOptsHtml(ops, p.op1) + '</select><input type="text" id="fyVal1" value="' + esc(p.a1 || '') + '" autocomplete="off"></div>' +
+      '<div class="fy-m-logic"><label><input type="radio" name="fyLogic" value="and" ' + (p.logic !== 'or' ? 'checked' : '') + '> Y</label><label><input type="radio" name="fyLogic" value="or" ' + (p.logic === 'or' ? 'checked' : '') + '> O</label></div>' +
+      '<div class="fy-m-row"><select id="fyOp2">' + fyOptsHtml(ops, op2) + '</select><input type="text" id="fyVal2" value="' + esc(p.a2 || '') + '" autocomplete="off"></div>' +
+      '<div class="fy-m-hint">' + (isNum ? 'Escriba el monto (ej. 25000). Se ignoran $ y comas. Deje la segunda condición vacía si no la necesita.' : 'Use ? para representar un solo carácter y * para cualquier serie de caracteres. Deje la segunda condición vacía si no la necesita.') + '</div>' +
+      '<div class="fy-m-err" id="fyMErr"></div>' +
+      '<div class="fy-m-actions"><button class="fy-m-cancel" type="button" id="fyMCancel">Cancelar</button><button class="fy-m-ok" type="button" id="fyMOk">Aceptar</button></div>' +
+    '</div>';
+  fyModalBack.classList.add('open');
+  const q = id => document.getElementById(id);
+  const apply = ()=>{
+    const v1 = q('fyVal1').value, v2 = q('fyVal2').value;
+    const err = q('fyMErr');
+    const has2 = v2.trim() !== '';
+    if(isNum){
+      if(isNaN(fyParseNum(v1))){ err.textContent = 'Escriba un número válido en la primera condición.'; return; }
+      if(has2 && isNaN(fyParseNum(v2))){ err.textContent = 'Escriba un número válido en la segunda condición.'; return; }
+    } else if(v1 === '' && q('fyOp1').value !== 'eq' && q('fyOp1').value !== 'ne'){
+      err.textContent = 'Escriba un valor en la primera condición.'; return;
+    }
+    const f = {kind:'cond', c1:{op:q('fyOp1').value, a:v1}, c2:null, logic:'and'};
+    if(has2){
+      f.c2 = {op:q('fyOp2').value, a:v2};
+      f.logic = fyModalBack.querySelector('input[name=fyLogic]:checked').value;
+    }
+    fyCloseModal();
+    fyApplyFilter(ci, f);
+  };
+  q('fyMOk').addEventListener('click', apply);
+  q('fyMCancel').addEventListener('click', fyCloseModal);
+  fyModalBack.querySelectorAll('input[type=text]').forEach(i=> i.addEventListener('keydown', e=>{ if(e.key === 'Enter') apply(); }));
+  q('fyVal1').focus();
+}
+function fyOpenTopDialog(ci){
+  fyClosePopup();
+  const cur = fy.filters[ci] && fy.filters[ci].kind === 'top' ? fy.filters[ci] : {dir:'top', n:10, unit:'items'};
+  fyModalBack.innerHTML =
+    '<div class="fy-modal" role="dialog" aria-label="Diez mejores">' +
+      '<h3>Autofiltro de diez mejores</h3>' +
+      '<div class="fy-m-sub">Mostrar según <b>' + esc(FY_COLS[ci].label) + '</b>:</div>' +
+      '<div class="fy-m-row">' +
+        '<select id="fyTDir" style="flex:0 0 130px"><option value="top"' + (cur.dir === 'top' ? ' selected' : '') + '>Superiores</option><option value="bottom"' + (cur.dir === 'bottom' ? ' selected' : '') + '>Inferiores</option></select>' +
+        '<input type="text" id="fyTN" value="' + cur.n + '" style="flex:0 0 80px" autocomplete="off">' +
+        '<select id="fyTUnit" style="flex:0 0 140px"><option value="items"' + (cur.unit === 'items' ? ' selected' : '') + '>Elementos</option><option value="percent"' + (cur.unit === 'percent' ? ' selected' : '') + '>Porcentaje</option></select>' +
+      '</div>' +
+      '<div class="fy-m-err" id="fyMErr"></div>' +
+      '<div class="fy-m-actions"><button class="fy-m-cancel" type="button" id="fyMCancel">Cancelar</button><button class="fy-m-ok" type="button" id="fyMOk">Aceptar</button></div>' +
+    '</div>';
+  fyModalBack.classList.add('open');
+  const q = id => document.getElementById(id);
+  const apply = ()=>{
+    const n = parseInt(q('fyTN').value, 10);
+    const unit = q('fyTUnit').value;
+    if(!(n >= 1) || (unit === 'percent' && n > 100)){ q('fyMErr').textContent = unit === 'percent' ? 'Escriba un número entre 1 y 100.' : 'Escriba un número entero mayor que 0.'; return; }
+    const dir = q('fyTDir').value;
+    fyCloseModal();
+    fyApplyFilter(ci, {kind:'top', dir, n, unit});
+  };
+  q('fyMOk').addEventListener('click', apply);
+  q('fyMCancel').addEventListener('click', fyCloseModal);
+  q('fyTN').addEventListener('keydown', e=>{ if(e.key === 'Enter') apply(); });
+  q('fyTN').focus();
+}
+fyModalBack.addEventListener('mousedown', e=>{ if(e.target === fyModalBack) fyCloseModal(); });
+
+/* ----- eventos generales ----- */
+document.addEventListener('click', ()=>{ if(fyPopup.classList.contains('open')) fyClosePopup(); });
+document.addEventListener('keydown', e=>{
+  if(e.key !== 'Escape') return;
+  if(fyModalBack.classList.contains('open')) fyCloseModal();
+  else if(fyPopup.classList.contains('open')) fyClosePopup();
+});
+window.addEventListener('resize', ()=>{ fyClosePopup(); if(fy.built && document.getElementById('fyView').style.display === 'block') fyRenderRows(); });
+let fyRaf = 0;
+document.getElementById('fyScroll').addEventListener('scroll', ()=>{
+  if(fyPopup.classList.contains('open')) fyClosePopup();
+  if(fyRaf) return;
+  fyRaf = (window.requestAnimationFrame || setTimeout)(()=>{ fyRaf = 0; fyRenderRows(); });
+});
+document.getElementById('fyClearBtn').addEventListener('click', ()=>{
+  fy.filters = {}; fy.sort = null; fyClosePopup();
+  fyEl.scroll().scrollTop = 0; fyRenderAll();
+});
+function fyEnter(){
+  fyLoad();
+  fyRenderAll();
+}
+function fyReset(){
+  fy.src = null; fy.built = false; fy.n = 0; fy.filters = {}; fy.sort = null;
+  fy.codes = []; fy.amt = new Float64Array(0); fy.view = new Int32Array(0); fy.dict = [[],[],[],[],[]];
+  fyClosePopup(); fyCloseModal();
+  const h = document.getElementById('fyHead'), b = document.getElementById('fyBody');
+  if(h) h.innerHTML = '';
+  if(b) b.innerHTML = '';
+}
+
 /* ---------- Tab / module switching (seamless, no reload) ---------- */
 function switchModule(key){
   if(!MODULES[key]) return;
@@ -2977,7 +3638,7 @@ function switchModule(key){
     subtabRow.innerHTML = '';
   }
 
-  document.querySelector('.content-inner').classList.toggle('wide', m.viewType === 'minutas');
+  document.querySelector('.content-inner').classList.toggle('wide', m.viewType === 'minutas' || m.viewType === 'fy27');
   document.getElementById('breadcrumbCurrent').textContent = m.label;
   document.getElementById('pageTitle').textContent = 'Panel de ' + m.label;
   document.getElementById('pageSub').textContent = m.subLabel;
@@ -3010,6 +3671,8 @@ function switchModule(key){
   soonView.style.display = 'none';
   adminView.style.display = 'none';
   document.getElementById('minutasView').style.display = 'none';
+  document.getElementById('fyView').style.display = 'none';
+  fyClosePopup();
   try{ minCloseDetail(); }catch(e){ /* aún no inicializado durante la carga */ }
 
   if(m.viewType === 'home'){
@@ -3026,6 +3689,9 @@ function switchModule(key){
   } else if(m.viewType === 'soon'){
     soonView.style.display = 'block';
     document.getElementById('soonTitle').textContent = m.label;
+  } else if(m.viewType === 'fy27'){
+    document.getElementById('fyView').style.display = 'block';
+    fyEnter();
   } else if(m.viewType === 'minutas'){
     document.getElementById('minutasView').style.display = 'block';
     minEnter();
@@ -3590,6 +4256,7 @@ function resetInMemoryData(){
   Object.keys(MODULE_DATA).forEach(k=>{ MODULE_DATA[k] = []; });
   Object.keys(fileCache).forEach(k=>{ delete fileCache[k]; });
   if(typeof minReset === 'function') minReset();
+  if(typeof fyReset === 'function') fyReset();
   ['homeDiagramImg','conversionDiagramImg'].forEach(id=>{ const i = document.getElementById(id); if(i){ i.removeAttribute('src'); i.style.display = 'none'; } });
   if(newsList) newsList.innerHTML = '';
   if(newsAdminList) newsAdminList.innerHTML = '';
@@ -3856,7 +4523,7 @@ function updModuleLabel(key){
     agencias:'Agencias', fondos:'Fondos', cc_agencias:'Centro de Costo — Agencias',
     cc_catalogos:'Centro de Costo — Catálogos', pas:'Programa (PAS)',
     objetos_conversion:'Objetos — Conversión', objetos_reglamento49:'Objetos — Reglamento 49',
-    proyectos:'Proyectos'
+    proyectos:'Proyectos', presupuesto_fy27:'Presupuesto FY27'
   };
   return known[key] || key;
 }
@@ -3988,6 +4655,35 @@ const MODULE_UPLOAD_CONFIG = [
       this._lastSinAgencia = sinAgencia;
       return [{ moduleKey:'proyectos', data }];
     }
+  },
+  {
+    key:'presupuesto_fy27', label:'Presupuesto FY27', sheetName:'Sab Orig',
+    expectedHeaders:['Agencia','Fondo','Programa','Concepto','Objetos de Gasto','Aprobado'],
+    note:'Se lee la hoja "Sab Orig". El archivo trae unas 12,700 filas: puede tardar unos segundos en procesar. Compare el total que aparece abajo con el de su Excel antes de publicar.',
+    build(rows){
+      const dicts = [new Map(),new Map(),new Map(),new Map(),new Map()];
+      const lists = [[],[],[],[],[]];
+      let total = 0;
+      const out = rows.map((r,ri)=>{
+        const rec = [];
+        for(let c=0;c<5;c++){
+          const t = (r[c]==null ? '' : String(r[c])).trim();
+          let id = dicts[c].get(t);
+          if(id === undefined){ id = lists[c].length; dicts[c].set(t, id); lists[c].push(t); }
+          rec.push(id);
+        }
+        const v = (typeof r[5] === 'number') ? r[5] : Number(String(r[5]).replace(/[$,\s]/g,''));
+        if(!isFinite(v)) throw new Error('Fila ' + (ri+2) + ': el valor de "Aprobado" no es un número ("' + r[5] + '").');
+        rec.push(v); total += v;
+        return rec;
+      });
+      this._lastTotal = Math.round(total*100)/100;
+      const preview = out.slice(0,5).map(rec=>({
+        Agencia:lists[0][rec[0]], Fondo:lists[1][rec[1]], Programa:lists[2][rec[2]],
+        Concepto:lists[3][rec[3]], 'Objetos de Gasto':lists[4][rec[4]], Aprobado:rec[5]
+      }));
+      return [{ moduleKey:'presupuesto_fy27', data:[{ v:1, dict:lists, rows:out }], rowCount: out.length, preview }];
+    }
   }
 ];
 
@@ -4073,14 +4769,15 @@ updModuleSelect.addEventListener('change', renderUpdModuleNote);
 function renderUpdPreview(targets){
   updPreviewWrap.style.display = 'block';
   updPreviewTable.innerHTML = targets.map(t=>{
-    const rows = t.data.slice(0,5);
+    const rows = t.preview || t.data.slice(0,5);
+    const totalRows = (t.rowCount != null ? t.rowCount : t.data.length);
     if(!rows.length){
       return `<div class="upd-preview-block"><div class="upd-preview-title">${esc(updModuleLabel(t.moduleKey))} — 0 filas</div></div>`;
     }
     const cols = Object.keys(rows[0]);
     return `
       <div class="upd-preview-block">
-        <div class="upd-preview-title">${esc(updModuleLabel(t.moduleKey))} — ${t.data.length} fila(s) (vista previa de las primeras 5)</div>
+        <div class="upd-preview-title">${esc(updModuleLabel(t.moduleKey))} — ${totalRows} fila(s) (vista previa de las primeras 5)</div>
         <div class="upd-preview-table-wrap">
           <table>
             <thead><tr>${cols.map(c=>'<th>'+esc(c)+'</th>').join('')}</tr></thead>
@@ -4131,6 +4828,9 @@ async function handleUpdFile(file){
   updUploadState = { cfg, targets, filename:file.name };
 
   let okMsg = '<b>Formato válido.</b> ' + dataRows.length + ' fila(s) detectada(s).';
+  if(cfg.key==='presupuesto_fy27' && cfg._lastTotal != null){
+    okMsg += ' Total de "Aprobado": <b>$' + cfg._lastTotal.toLocaleString('en-US') + '</b>.';
+  }
   if(cfg.key==='proyectos' && cfg._lastSinAgencia){
     okMsg += ' Aviso: ' + cfg._lastSinAgencia + ' fila(s) con un número de agencia que no se encontró en el catálogo de Agencias vigente.';
   }
@@ -4166,7 +4866,7 @@ updSubmitBtn.addEventListener('click', async ()=>{
         p_module_key: t.moduleKey,
         p_filename: filename,
         p_payload: t.data,
-        p_row_count: t.data.length
+        p_row_count: (t.rowCount != null ? t.rowCount : t.data.length)
       });
       results.push({moduleKey:t.moduleKey, version});
       MODULE_DATA[t.moduleKey] = t.data;
