@@ -1031,7 +1031,11 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
   .fy-total-label{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);}
   .fy-total-value{font-size:32px;font-weight:800;color:var(--navy);line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
   .fy-total-sub{font-size:12.5px;font-weight:400;color:var(--text-muted);}
-  .fy-top .btn-clear-cascade{align-self:flex-start;margin-top:4px;}
+  .fy-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:230px;}
+  .fy-actions .btn-clear-cascade,.fy-actions .fy-dl{width:100%;justify-content:center;}
+  .fy-dl{height:38px;padding:0 16px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+  .fy-dl:disabled{opacity:.5;cursor:not-allowed;}
+  .fy-dl-note{font-size:11.5px;line-height:1.35;color:var(--text-muted);background:var(--surface);border-radius:10px;padding:7px 10px;}
   .fy-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
   .fy-scroll{max-height:calc(100vh - 330px);min-height:260px;overflow:auto;position:relative;}
   .fy-inner{position:relative;min-width:100%;}
@@ -1767,7 +1771,8 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
               <div class="fy-total-value" id="fyTotal">$0</div>
               <div class="fy-total-sub" id="fyTotalSub"></div>
             </div>
-            <button class="btn-clear-cascade" id="fyClearBtn" type="button">
+            <div class="fy-actions">
+              <button class="btn-clear-cascade" id="fyClearBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="10" cy="10" r="6"/>
                 <line x1="14.5" y1="14.5" x2="20" y2="20"/>
@@ -1776,6 +1781,12 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
               </svg>
               <span>Limpiar Filtros</span>
             </button>
+              <button class="btn-download fy-dl" id="fyDownloadBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span>Descargar Excel</span>
+              </button>
+              <div class="fy-dl-note" id="fyDlNote"></div>
+            </div>
           </div>
           <div class="fy-wrap">
             <div class="fy-scroll" id="fyScroll">
@@ -3279,6 +3290,11 @@ function fyRenderAll(){
     btn.addEventListener('click', e=>{ e.stopPropagation(); fyOpenPopup(parseInt(btn.dataset.fyCol, 10), btn); });
   });
   fyEl.body().style.height = (fy.view.length * FY_ROW_H) + 'px';
+  const dlb = document.getElementById('fyDownloadBtn');
+  dlb.disabled = !fy.view.length;
+  document.getElementById('fyDlNote').textContent = filtered || fy.sort
+    ? 'El Excel se descargará con los filtros y el orden que tiene ahora: ' + fy.view.length.toLocaleString('en-US') + ' de ' + fy.n.toLocaleString('en-US') + ' filas.'
+    : 'El Excel se descarga con los filtros que aplique en la tabla. Ahora: todas las ' + fy.n.toLocaleString('en-US') + ' filas.';
   const emptyEl = fyEl.empty();
   if(!fy.n){
     emptyEl.style.display = 'block';
@@ -3596,6 +3612,30 @@ document.getElementById('fyScroll').addEventListener('scroll', ()=>{
 document.getElementById('fyClearBtn').addEventListener('click', ()=>{
   fy.filters = {}; fy.sort = null; fyClosePopup();
   fyEl.scroll().scrollTop = 0; fyRenderAll();
+});
+function fyDownload(){
+  if(!fy.n || !fy.view.length) return;
+  const aoa = [FY_COLS.map(c=>c.label)];
+  for(let p=0;p<fy.view.length;p++){
+    const i = fy.view[p];
+    aoa.push([fy.dict[0][fy.codes[0][i]], fy.dict[1][fy.codes[1][i]], fy.dict[2][fy.codes[2][i]], fy.dict[3][fy.codes[3][i]], fy.dict[4][fy.codes[4][i]], fy.amt[i]]);
+  }
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  for(let r=1;r<aoa.length;r++){ const c = ws[XLSX.utils.encode_cell({r, c:5})]; if(c) c.z = '"$"#,##0.00'; }
+  ws['!cols'] = fy.widths.map(w => ({wch: Math.max(12, Math.round(w / 7))}));
+  ws['!autofilter'] = {ref: 'A1:F' + aoa.length};
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Presupuesto FY27');
+  const out = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+  const blob = new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = (fy.view.length === fy.n ? 'Presupuesto_FY27.xlsx' : 'Presupuesto_FY27_filtrado.xlsx');
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
+}
+document.getElementById('fyDownloadBtn').addEventListener('click', ()=>{
+  try{ fyDownload(); }catch(err){ alert('No se pudo generar el Excel: ' + (err.message || '')); }
 });
 function fyEnter(){
   fyLoad();
