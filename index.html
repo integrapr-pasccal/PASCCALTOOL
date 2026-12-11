@@ -1086,6 +1086,28 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
   .fy-m-ok{background:var(--accent);color:#fff;}
   .fy-m-cancel{background:var(--page-bg);color:var(--navy);}
 
+  /* ---------- Información (PDF) ---------- */
+  .inf-layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start;}
+  @media (max-width:900px){.inf-layout{grid-template-columns:1fr;}}
+  .inf-list-card,.inf-view-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+  .inf-list-head,.inf-view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .inf-list-title,.inf-view-title{font-weight:700;color:var(--navy);font-size:15px;}
+  .inf-view-title{font-size:16px;}
+  .inf-item{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-family:inherit;}
+  .inf-item:hover{background:var(--surface);}
+  .inf-item.sel{border-color:var(--accent);background:var(--surface);}
+  .inf-ic{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;}
+  .inf-it-body{flex:1;min-width:0;}
+  .inf-it-title{font-weight:700;color:var(--navy);font-size:13.5px;line-height:1.3;}
+  .inf-it-desc{font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.35;}
+  .inf-it-meta{font-size:11.5px;color:var(--text-muted);margin-top:3px;}
+  .inf-del{flex-shrink:0;border:none;background:var(--danger-bg);color:var(--danger-text);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;}
+  .inf-form{background:var(--bg);border-radius:16px;padding:14px;margin-bottom:14px;}
+  .inf-form input[type=text]{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;font-family:inherit;background:#fff;}
+  .inf-lbl{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:8px 0 4px;}
+  .inf-hint{font-weight:400;color:var(--text-muted);}
+  .inf-view-card .min-pdf-frame.embedded{height:calc(100vh - 220px);min-height:560px;}
+
   .home-layout{display:flex;align-items:stretch;gap:24px;}
   .home-layout .home-card{flex:1;min-width:0;}
   .news-col{
@@ -1525,6 +1547,10 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
       Presupuesto FY27
     </div>
+    <div class="nav-item" data-nav="informacion">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+      Información
+    </div>
     <div class="nav-item" data-nav="minutas">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       Reuniones y Minutas
@@ -1795,6 +1821,39 @@ var MIN_ASSETS = {"fonts": {"PoppinsR": "AAEAAAAMAIAAAwBAR1BPU0R2THUAADlQAAAAIEd
                 <div class="fy-body" id="fyBody"></div>
               </div>
               <div class="fy-empty" id="fyEmpty" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="infView" style="display:none;">
+          <div class="inf-layout">
+            <div class="inf-list-card">
+              <div class="inf-list-head">
+                <div class="inf-list-title">Documentos</div>
+                <button class="min-btn-primary" id="infAddBtn" type="button" style="display:none;">+ Añadir PDF</button>
+              </div>
+              <div class="inf-form" id="infForm" style="display:none;">
+                <label class="inf-lbl">Título <span class="min-req">*</span></label>
+                <input type="text" id="infTitulo" maxlength="200" autocomplete="off" placeholder="Ej.: One Pager Programa 8181">
+                <label class="inf-lbl">Descripción (opcional)</label>
+                <input type="text" id="infDesc" maxlength="500" autocomplete="off" placeholder="Una línea que explique el documento">
+                <label class="inf-lbl">Archivo PDF <span class="min-req">*</span> <span class="inf-hint">(máx. 25 MB)</span></label>
+                <input type="file" id="infFile" accept="application/pdf,.pdf">
+                <div class="min-err" id="infErr"></div>
+                <div class="min-form-actions" style="margin-top:8px;">
+                  <button class="min-btn-sec" id="infCancel" type="button">Cancelar</button>
+                  <button class="min-btn-primary" id="infSave" type="button">Subir</button>
+                </div>
+              </div>
+              <div id="infItems"></div>
+            </div>
+            <div class="inf-view-card">
+              <div class="inf-view-head">
+                <div class="inf-view-title" id="infVTitle">Seleccione un documento</div>
+                <button class="min-btn-primary" id="infDl" type="button" style="display:none;">Descargar PDF</button>
+              </div>
+              <div class="min-empty" id="infVMsg">Elija un documento de la lista para verlo aquí.</div>
+              <iframe class="min-pdf-frame embedded" id="infFrame" title="Documento PDF" style="display:none;"></iframe>
             </div>
           </div>
         </div>
@@ -2079,7 +2138,7 @@ const MODULE_DATA = {
   proyectos: [],
   presupuesto_fy27: []
 };
-const MODULES = {"inicio": {"label": "Inicio", "viewType": "home", "subLabel": "Bienvenido(a) a PASCCAL"}, "agencias": {"label": "Agencias", "titleLabel": "Nombre de la Entidad", "searchLabel": "Buscar agencia", "searchPlaceholder": "Escriba el nombre de la agencia…", "subLabel": "Busque una entidad para ver su información fiscal", "nameField": "nombre", "idField": "numEntidad", "stripPrefixRegex": "^\\d{7}\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "numEntidad", "label": "Número de Entidad", "kind": "plain", "copyable": true}, {"key": "numUnidad", "label": "Número de Unidad", "kind": "plain", "copyable": true}, {"key": "planFiscal", "label": "Plan Fiscal", "kind": "tag"}, {"key": "faseERP", "label": "Fase en ERP", "kind": "tag", "prefix": "Fase "}, {"key": "fondo111", "label": "Recibe Fondo 111", "kind": "tag"}, {"key": "fondo141", "label": "Recibe Fondo 141", "kind": "tag"}, {"key": "fondoSRF", "label": "Recibe Fondos SRF", "kind": "tag"}, {"key": "fondoFed", "label": "Recibe Fondos Fed.", "kind": "tag"}, {"key": "prifas", "label": "Entidad en PRIFAS", "kind": "tag"}, {"key": "rhum", "label": "Entidad en RHUM", "kind": "tag"}, {"key": "ley73", "label": "Entidad bajo Ley 73", "kind": "tag"}, {"key": "ley8", "label": "Entidad bajo Ley 8", "kind": "tag"}, {"key": "remesa", "label": "Recibe Remesa", "kind": "tag", "noStretch": true}], "textFields": [{"key": "comentario", "label": "Comentario"}], "xlsxFilename": "Agencias.xlsx"}, "fondos": {"label": "Fondos", "titleLabel": "Alias del Fondo", "searchLabel": "Buscar fondo", "searchPlaceholder": "Escriba el nombre o número del fondo…", "subLabel": "Busque un fondo para ver su información", "nameField": "alias", "idField": "fondoNum", "stripPrefixRegex": "^\\d+\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "fondoNum", "label": "Número de Fondo", "kind": "plain", "copyable": true}, {"key": "fondoEPM", "label": "Fondo en EPM", "kind": "tag"}, {"key": "fondoERP", "label": "Fondo en ERP", "kind": "tag", "breakAfter": true}, {"key": "clasifEPM", "label": "Clasificación en EPM", "kind": "tag", "tagClass": "tag-pink"}, {"key": "clasifERP_P1", "label": "Clasificación en ERP (Parent)", "kind": "tag"}, {"key": "clasifERP_C1", "label": "Clasificación en ERP (Child)", "kind": "tag"}], "textFields": [{"key": "leyCreacion", "label": "Ley u Orden de Creación (Original)"}, {"key": "uso", "label": "Uso"}], "xlsxFilename": "Fondos.xlsx"}, "conceptos": {"label": "Conceptos", "viewType": "list", "navGroup": "conceptos", "subLabel": "Listado completo de conceptos presupuestarios", "xlsxFilename": "Conceptos.xlsx", "columns": [{"key": "codigo", "label": "Código"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 10}, "conceptos_conversion": {"label": "Conversión", "parentLabel": "Conceptos", "navGroup": "conceptos", "titleLabel": "Concepto", "searchLabel": "Buscar concepto", "searchPlaceholder": "Escriba o seleccione un concepto…", "subLabel": "Busque un concepto para ver su conversión a ERP", "nameField": "concepto", "idField": "concepto", "searchMetaField": "conversionERP", "showClearFiltersButton": true, "smallFields": [{"key": "conversionERP", "label": "Conversión ERP", "kind": "plain"}], "xlsxFilename": "Conceptos_Conversion.xlsx"}, "objetos_conversion": {"label": "Conversión de Objetos", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "searchLabel": "Buscar objeto", "searchPlaceholder": "Escriba el nombre del objeto…", "subLabel": "Busque un objeto para ver su información de conversión", "nameField": "objeto", "idField": "oracle", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "oracle", "label": "Código ORACLE", "kind": "plain", "copyable": true}, {"key": "prifas", "label": "Código PRIFAS", "kind": "plain", "copyable": true}, {"key": "tipo", "label": "Tipo", "kind": "tag"}], "xlsxFilename": "Conversion_Objetos.xlsx", "showConversionDiagram": true}, "objetos_reglamento49": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "combo", "titleLabel": "Objeto de Gasto", "searchLabel": "Buscar objeto de gasto", "searchPlaceholder": "Escriba el nombre del objeto de gasto…", "subLabel": "Busque un objeto de gasto para ver todas sus combinaciones posibles de concepto", "nameField": "objetoGasto", "idField": "objetoGasto", "searchMetaField": "objetoERP", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "tableViewKey": "objetos_reglamento49_tabla", "smallFields": [{"key": "objeto", "label": "Objeto", "kind": "plain", "copyable": true}, {"key": "objetoERP", "label": "Objeto ERP", "kind": "plain", "copyable": true}], "comboColumns": [{"key": "concepto", "label": "Concepto"}, {"key": "descripcionConcepto", "label": "Descripción"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_reglamento49_tabla": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "pillKey": "objetos_reglamento49", "backKey": "objetos_reglamento49", "viewType": "table", "dataKey": "objetos_reglamento49", "subLabel": "Tabla completa del Reglamento 49 con filtros por columna, como en Excel", "columns": [{"key": "objetoGasto", "label": "Objeto de Gasto", "width": "34%"}, {"key": "objeto", "label": "Objeto", "width": "9%"}, {"key": "objetoERP", "label": "Objeto ERP", "width": "11%"}, {"key": "concepto", "label": "Concepto", "width": "9%"}, {"key": "descripcionConcepto", "label": "Descripción", "width": "37%"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_grupos_jsf": {"label": "Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "subLabel": "Seleccione un objeto y luego un concepto para ver su agrupación JSF", "nameField": "objeto", "idField": "combinacionERP", "stripPrefixRegex": "^$", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "objeto", "level1Label": "Buscar objeto", "level1Placeholder": "Escriba el nombre del objeto…", "level1StripPrefixRegex": "^$", "level1MetaField": "objetoERP", "level2Field": "conceptoDisplay", "level2Label": "Buscar concepto", "level2Placeholder": "Escriba o seleccione un concepto…", "level2PlaceholderDisabled": "Primero seleccione un objeto…"}, "smallFields": [{"key": "tipoJSF", "label": "Tipo JSF", "kind": "plain", "copyable": true}, {"key": "grupoJSF", "label": "Grupo JSF", "kind": "plain", "copyable": true}, {"key": "categoriaJSF", "label": "Categoría JSF", "kind": "plain", "copyable": true}], "xlsxFilename": "Grupos_JSF.xlsx"}, "objetos_grupos_jsf_listado": {"label": "Listado de Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "list", "subLabel": "Listado completo de grupos JSF", "xlsxFilename": "Grupos_JSF_Listado.xlsx", "columns": [{"key": "grupo", "label": "Grupo"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 22}, "cc_agencias": {"label": "Centros de Costo - Agencias", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del centro de costo", "disclaimer": "Este buscador presenta únicamente Centros de Costo específicos de cada entidad, que incluyen Administrativos, Estratégicos y Operacionales.", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agenciaCod"}, {"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "cc_catalogos": {"label": "Catálogos Administrativos y Estratégicos", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del catálogo", "disclaimer": "Este buscador presenta únicamente los Centros de Costo del catálogo Administrativo y Estratégico, que es compartido por todas las agencias.", "resultLabel": "Código Final", "levels": [{"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "pas": {"label": "Programa (PAS)", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del programa", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agencia"}, {"key": "prog", "label": "Programa", "placeholder": "Escriba o seleccione un programa…", "mainField": "progName", "metaField": "prog"}, {"key": "act", "label": "Actividad", "placeholder": "Escriba o seleccione una actividad…", "mainField": "actName", "metaField": "act"}, {"key": "serv", "label": "Servicio", "placeholder": "Escriba o seleccione un servicio…", "mainField": "servName", "metaField": "serv"}], "resultField": "code", "codeSearchNoun": "programa", "disclaimer": "Si busca un programa por el filtro de códigos, tenga en cuenta que si ese programa lo tiene más de una agencia, como el 1001 - Dirección y Administración General, el buscador le mostrará la primera que encuentre.", "xlsxFilename": "PAS.xlsx"}, "proyectos": {"label": "Proyectos", "titleLabel": "Nombre del Proyecto en PRIFAS", "subLabel": "Seleccione una agencia y luego un proyecto para ver su información", "nameField": "nombrePrifas", "idField": "proyectoKey", "stripPrefixRegex": "^$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "agencia", "level1Label": "Buscar agencia", "level1Placeholder": "Escriba el nombre de la agencia…", "level1StripPrefixRegex": "^\\d{7}\\s*-\\s*", "level1MetaField": "numero", "level2Field": "nombrePrifas", "level2Label": "Buscar proyecto", "level2Placeholder": "Escriba el nombre del proyecto…", "level2PlaceholderDisabled": "Primero seleccione una agencia…"}, "smallFields": [{"key": "numeroPrifas", "label": "Número de Proyecto en PRIFAS", "kind": "plain", "copyable": true}, {"key": "convOracle", "label": "Conversión de Oracle", "kind": "plain", "copyable": true}, {"key": "conv6", "label": "Conversión de Seis Dígitos de ORACLE", "kind": "plain", "copyable": true}], "xlsxFilename": "Proyectos.xlsx", "footerDisclaimer": "Este listado contiene únicamente los proyectos que fueron convertidos previo al go-live de INTEGRAPR. Las agencias que hayan creado nuevos proyectos luego del 7 de julio de 2026 no estarán en este listado."}, "presupuesto_fy27": {"label": "Presupuesto FY27", "viewType": "fy27", "subLabel": "Presupuesto aprobado FY27 (solo consulta). Filtre cada columna igual que en Excel"}, "minutas": {"label": "Reuniones y Minutas", "viewType": "minutas", "subLabel": "Seleccione un día en el calendario para ver las reuniones y sus minutas"}, "admin": {"label": "Administrador", "viewType": "admin", "subLabel": "Vea, cree, cambie contraseñas o elimine accesos al sistema"}};
+const MODULES = {"inicio": {"label": "Inicio", "viewType": "home", "subLabel": "Bienvenido(a) a PASCCAL"}, "agencias": {"label": "Agencias", "titleLabel": "Nombre de la Entidad", "searchLabel": "Buscar agencia", "searchPlaceholder": "Escriba el nombre de la agencia…", "subLabel": "Busque una entidad para ver su información fiscal", "nameField": "nombre", "idField": "numEntidad", "stripPrefixRegex": "^\\d{7}\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "numEntidad", "label": "Número de Entidad", "kind": "plain", "copyable": true}, {"key": "numUnidad", "label": "Número de Unidad", "kind": "plain", "copyable": true}, {"key": "planFiscal", "label": "Plan Fiscal", "kind": "tag"}, {"key": "faseERP", "label": "Fase en ERP", "kind": "tag", "prefix": "Fase "}, {"key": "fondo111", "label": "Recibe Fondo 111", "kind": "tag"}, {"key": "fondo141", "label": "Recibe Fondo 141", "kind": "tag"}, {"key": "fondoSRF", "label": "Recibe Fondos SRF", "kind": "tag"}, {"key": "fondoFed", "label": "Recibe Fondos Fed.", "kind": "tag"}, {"key": "prifas", "label": "Entidad en PRIFAS", "kind": "tag"}, {"key": "rhum", "label": "Entidad en RHUM", "kind": "tag"}, {"key": "ley73", "label": "Entidad bajo Ley 73", "kind": "tag"}, {"key": "ley8", "label": "Entidad bajo Ley 8", "kind": "tag"}, {"key": "remesa", "label": "Recibe Remesa", "kind": "tag", "noStretch": true}], "textFields": [{"key": "comentario", "label": "Comentario"}], "xlsxFilename": "Agencias.xlsx"}, "fondos": {"label": "Fondos", "titleLabel": "Alias del Fondo", "searchLabel": "Buscar fondo", "searchPlaceholder": "Escriba el nombre o número del fondo…", "subLabel": "Busque un fondo para ver su información", "nameField": "alias", "idField": "fondoNum", "stripPrefixRegex": "^\\d+\\s*-\\s*", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "fondoNum", "label": "Número de Fondo", "kind": "plain", "copyable": true}, {"key": "fondoEPM", "label": "Fondo en EPM", "kind": "tag"}, {"key": "fondoERP", "label": "Fondo en ERP", "kind": "tag", "breakAfter": true}, {"key": "clasifEPM", "label": "Clasificación en EPM", "kind": "tag", "tagClass": "tag-pink"}, {"key": "clasifERP_P1", "label": "Clasificación en ERP (Parent)", "kind": "tag"}, {"key": "clasifERP_C1", "label": "Clasificación en ERP (Child)", "kind": "tag"}], "textFields": [{"key": "leyCreacion", "label": "Ley u Orden de Creación (Original)"}, {"key": "uso", "label": "Uso"}], "xlsxFilename": "Fondos.xlsx"}, "conceptos": {"label": "Conceptos", "viewType": "list", "navGroup": "conceptos", "subLabel": "Listado completo de conceptos presupuestarios", "xlsxFilename": "Conceptos.xlsx", "columns": [{"key": "codigo", "label": "Código"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 10}, "conceptos_conversion": {"label": "Conversión", "parentLabel": "Conceptos", "navGroup": "conceptos", "titleLabel": "Concepto", "searchLabel": "Buscar concepto", "searchPlaceholder": "Escriba o seleccione un concepto…", "subLabel": "Busque un concepto para ver su conversión a ERP", "nameField": "concepto", "idField": "concepto", "searchMetaField": "conversionERP", "showClearFiltersButton": true, "smallFields": [{"key": "conversionERP", "label": "Conversión ERP", "kind": "plain"}], "xlsxFilename": "Conceptos_Conversion.xlsx"}, "objetos_conversion": {"label": "Conversión de Objetos", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "searchLabel": "Buscar objeto", "searchPlaceholder": "Escriba el nombre del objeto…", "subLabel": "Busque un objeto para ver su información de conversión", "nameField": "objeto", "idField": "oracle", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "smallFields": [{"key": "oracle", "label": "Código ORACLE", "kind": "plain", "copyable": true}, {"key": "prifas", "label": "Código PRIFAS", "kind": "plain", "copyable": true}, {"key": "tipo", "label": "Tipo", "kind": "tag"}], "xlsxFilename": "Conversion_Objetos.xlsx", "showConversionDiagram": true}, "objetos_reglamento49": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "combo", "titleLabel": "Objeto de Gasto", "searchLabel": "Buscar objeto de gasto", "searchPlaceholder": "Escriba el nombre del objeto de gasto…", "subLabel": "Busque un objeto de gasto para ver todas sus combinaciones posibles de concepto", "nameField": "objetoGasto", "idField": "objetoGasto", "searchMetaField": "objetoERP", "stripPrefixRegex": "^\\d+\\s*-\\s*", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "tableViewKey": "objetos_reglamento49_tabla", "smallFields": [{"key": "objeto", "label": "Objeto", "kind": "plain", "copyable": true}, {"key": "objetoERP", "label": "Objeto ERP", "kind": "plain", "copyable": true}], "comboColumns": [{"key": "concepto", "label": "Concepto"}, {"key": "descripcionConcepto", "label": "Descripción"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_reglamento49_tabla": {"label": "Reglamento 49", "parentLabel": "Objetos", "navGroup": "objetos", "pillKey": "objetos_reglamento49", "backKey": "objetos_reglamento49", "viewType": "table", "dataKey": "objetos_reglamento49", "subLabel": "Tabla completa del Reglamento 49 con filtros por columna, como en Excel", "columns": [{"key": "objetoGasto", "label": "Objeto de Gasto", "width": "34%"}, {"key": "objeto", "label": "Objeto", "width": "9%"}, {"key": "objetoERP", "label": "Objeto ERP", "width": "11%"}, {"key": "concepto", "label": "Concepto", "width": "9%"}, {"key": "descripcionConcepto", "label": "Descripción", "width": "37%"}], "xlsxFilename": "Reglamento49.xlsx"}, "objetos_grupos_jsf": {"label": "Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "titleLabel": "Objeto", "subLabel": "Seleccione un objeto y luego un concepto para ver su agrupación JSF", "nameField": "objeto", "idField": "combinacionERP", "stripPrefixRegex": "^$", "stripSuffixRegex": "\\s*\\([^)]*\\)\\s*$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "objeto", "level1Label": "Buscar objeto", "level1Placeholder": "Escriba el nombre del objeto…", "level1StripPrefixRegex": "^$", "level1MetaField": "objetoERP", "level2Field": "conceptoDisplay", "level2Label": "Buscar concepto", "level2Placeholder": "Escriba o seleccione un concepto…", "level2PlaceholderDisabled": "Primero seleccione un objeto…"}, "smallFields": [{"key": "tipoJSF", "label": "Tipo JSF", "kind": "plain", "copyable": true}, {"key": "grupoJSF", "label": "Grupo JSF", "kind": "plain", "copyable": true}, {"key": "categoriaJSF", "label": "Categoría JSF", "kind": "plain", "copyable": true}], "xlsxFilename": "Grupos_JSF.xlsx"}, "objetos_grupos_jsf_listado": {"label": "Listado de Grupos JSF", "parentLabel": "Objetos", "navGroup": "objetos", "viewType": "list", "subLabel": "Listado completo de grupos JSF", "xlsxFilename": "Grupos_JSF_Listado.xlsx", "columns": [{"key": "grupo", "label": "Grupo"}, {"key": "descripcion", "label": "Descripción"}], "splitCount": 22}, "cc_agencias": {"label": "Centros de Costo - Agencias", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del centro de costo", "disclaimer": "Este buscador presenta únicamente Centros de Costo específicos de cada entidad, que incluyen Administrativos, Estratégicos y Operacionales.", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agenciaCod"}, {"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "cc_catalogos": {"label": "Catálogos Administrativos y Estratégicos", "parentLabel": "Centros de Costo (CC)", "navGroup": "cc", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del catálogo", "disclaimer": "Este buscador presenta únicamente los Centros de Costo del catálogo Administrativo y Estratégico, que es compartido por todas las agencias.", "resultLabel": "Código Final", "levels": [{"key": "tipo", "label": "Tipo de Componente", "placeholder": "Seleccione el tipo de componente…", "mainField": "tipo", "metaField": "tipoCod"}, {"key": "nivel2", "label": "Unidad Primaria (Nivel 2)", "placeholder": "Seleccione la unidad primaria…", "mainField": "nivel2", "metaField": "nivel2Cod"}, {"key": "nivel3", "label": "Unidad Secundaria (Nivel 3)", "placeholder": "Seleccione la unidad secundaria…", "mainField": "nivel3", "metaField": "nivel3Cod"}, {"key": "nivel4", "label": "Unidad Subsiguiente (Nivel 4)", "placeholder": "Seleccione la unidad subsiguiente…", "mainField": "nivel4", "metaField": "nivel4Cod"}], "resultField": "finalCode", "xlsxFilename": "CC.xlsx"}, "pas": {"label": "Programa (PAS)", "viewType": "cascade", "subLabel": "Seleccione en orden cada filtro para llegar al código final del programa", "resultLabel": "Código Final", "levels": [{"key": "agencia", "label": "Agencia", "placeholder": "Escriba o seleccione una agencia…", "mainField": "agenciaNombre", "metaField": "agencia"}, {"key": "prog", "label": "Programa", "placeholder": "Escriba o seleccione un programa…", "mainField": "progName", "metaField": "prog"}, {"key": "act", "label": "Actividad", "placeholder": "Escriba o seleccione una actividad…", "mainField": "actName", "metaField": "act"}, {"key": "serv", "label": "Servicio", "placeholder": "Escriba o seleccione un servicio…", "mainField": "servName", "metaField": "serv"}], "resultField": "code", "codeSearchNoun": "programa", "disclaimer": "Si busca un programa por el filtro de códigos, tenga en cuenta que si ese programa lo tiene más de una agencia, como el 1001 - Dirección y Administración General, el buscador le mostrará la primera que encuentre.", "xlsxFilename": "PAS.xlsx"}, "proyectos": {"label": "Proyectos", "titleLabel": "Nombre del Proyecto en PRIFAS", "subLabel": "Seleccione una agencia y luego un proyecto para ver su información", "nameField": "nombrePrifas", "idField": "proyectoKey", "stripPrefixRegex": "^$", "showClearFiltersButton": true, "copyableNameBox": true, "twoStepFilter": {"level1Field": "agencia", "level1Label": "Buscar agencia", "level1Placeholder": "Escriba el nombre de la agencia…", "level1StripPrefixRegex": "^\\d{7}\\s*-\\s*", "level1MetaField": "numero", "level2Field": "nombrePrifas", "level2Label": "Buscar proyecto", "level2Placeholder": "Escriba el nombre del proyecto…", "level2PlaceholderDisabled": "Primero seleccione una agencia…"}, "smallFields": [{"key": "numeroPrifas", "label": "Número de Proyecto en PRIFAS", "kind": "plain", "copyable": true}, {"key": "convOracle", "label": "Conversión de Oracle", "kind": "plain", "copyable": true}, {"key": "conv6", "label": "Conversión de Seis Dígitos de ORACLE", "kind": "plain", "copyable": true}], "xlsxFilename": "Proyectos.xlsx", "footerDisclaimer": "Este listado contiene únicamente los proyectos que fueron convertidos previo al go-live de INTEGRAPR. Las agencias que hayan creado nuevos proyectos luego del 7 de julio de 2026 no estarán en este listado."}, "presupuesto_fy27": {"label": "Presupuesto FY27", "viewType": "fy27", "subLabel": "Presupuesto aprobado FY27 (solo consulta). Filtre cada columna igual que en Excel"}, "informacion": {"label": "Información", "viewType": "info", "subLabel": "Documentos en PDF: véalos en línea o descárguelos"}, "minutas": {"label": "Reuniones y Minutas", "viewType": "minutas", "subLabel": "Seleccione un día en el calendario para ver las reuniones y sus minutas"}, "admin": {"label": "Administrador", "viewType": "admin", "subLabel": "Vea, cree, cambie contraseñas o elimine accesos al sistema"}};
 const SUPABASE_URL = 'https://ezfhlucdojapxipxqrec.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_x_3MN2c3zil-cVntA03nDw_-K18Dzps'; /* clave pública (anon): sin sesión no da acceso a nada */
 const NAV_GROUPS = {
@@ -3650,6 +3709,148 @@ function fyReset(){
   if(b) b.innerHTML = '';
 }
 
+/* ---------- Información: PDF para ver en línea y descargar ---------- */
+const INF_MAX_BYTES = 25 * 1024 * 1024;
+const inf = { items:[], selId:null, url:null, blob:null, busy:false, seq:0 };
+function infFmtSize(b){ return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function infFmtDate(s){ try{ return new Date(s).toLocaleDateString('es-PR', {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return ''; } }
+function infClearViewer(){
+  const fr = document.getElementById('infFrame'); fr.removeAttribute('src'); fr.style.display = 'none';
+  if(inf.url){ URL.revokeObjectURL(inf.url); inf.url = null; }
+  inf.blob = null; inf.selId = null; inf.seq++;
+  document.getElementById('infVTitle').textContent = 'Seleccione un documento';
+  document.getElementById('infDl').style.display = 'none';
+  const msg = document.getElementById('infVMsg'); msg.style.display = 'block';
+  msg.textContent = inf.items.length ? 'Elija un documento de la lista para verlo aquí.' : 'Todavía no hay documentos.';
+}
+async function infEnter(){
+  document.getElementById('infAddBtn').style.display = isAdmin() ? '' : 'none';
+  try{
+    inf.items = await sbJsonRetry('/rest/v1/documentos?select=id,titulo,descripcion,pdf_path,tamano,created_at&order=created_at.asc');
+  }catch(e){
+    document.getElementById('infItems').innerHTML = '<div class="min-empty">No se pudo cargar la lista. Intente de nuevo.</div>';
+    return;
+  }
+  infRenderList();
+  if(inf.selId && !inf.items.some(x => x.id === inf.selId)) infClearViewer();
+  else if(!inf.selId) infClearViewer();
+  if(!inf.selId && inf.items.length) infSelect(inf.items[0].id);
+}
+function infRenderList(){
+  const box = document.getElementById('infItems');
+  if(!inf.items.length){ box.innerHTML = '<div class="min-empty">Todavía no hay documentos.</div>'; return; }
+  box.innerHTML = inf.items.map(it =>
+    '<div class="inf-item' + (it.id === inf.selId ? ' sel' : '') + '" role="button" tabindex="0" data-inf="' + esc(it.id) + '">' +
+      '<div class="inf-ic">PDF</div>' +
+      '<div class="inf-it-body"><div class="inf-it-title">' + esc(it.titulo) + '</div>' +
+      (it.descripcion ? '<div class="inf-it-desc">' + esc(it.descripcion) + '</div>' : '') +
+      '<div class="inf-it-meta">' + (it.tamano ? infFmtSize(it.tamano) + ' · ' : '') + infFmtDate(it.created_at) + '</div></div>' +
+      (isAdmin() ? '<button class="inf-del" type="button" data-inf-del="' + esc(it.id) + '">Eliminar</button>' : '') +
+    '</div>').join('');
+}
+async function infSelect(id){
+  const it = inf.items.find(x => x.id === id); if(!it) return;
+  const my = ++inf.seq;
+  inf.selId = id; infRenderList();
+  const fr = document.getElementById('infFrame'), msg = document.getElementById('infVMsg');
+  fr.removeAttribute('src'); fr.style.display = 'none';
+  if(inf.url){ URL.revokeObjectURL(inf.url); inf.url = null; }
+  inf.blob = null;
+  document.getElementById('infVTitle').textContent = it.titulo;
+  document.getElementById('infDl').style.display = 'none';
+  msg.style.display = 'block'; msg.textContent = 'Cargando PDF…';
+  try{
+    const res = await sbFetch('/storage/v1/object/authenticated/informacion/' + encodeURIComponent(it.pdf_path));
+    if(!res.ok) throw new Error('No se pudo abrir el PDF.');
+    const blob = new Blob([await res.arrayBuffer()], {type:'application/pdf'});
+    if(my !== inf.seq) return; /* el usuario eligió otro documento mientras cargaba */
+    inf.blob = blob; inf.url = URL.createObjectURL(blob);
+    fr.src = inf.url; fr.style.display = 'block'; msg.style.display = 'none';
+    document.getElementById('infDl').style.display = '';
+  }catch(e){
+    if(my !== inf.seq) return;
+    msg.textContent = (e && e.message) || 'No se pudo abrir el PDF.';
+  }
+}
+function infDownload(){
+  const it = inf.items.find(x => x.id === inf.selId);
+  if(!it || !inf.blob) return;
+  const url = URL.createObjectURL(inf.blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = (it.titulo.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'documento') + '.pdf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 4000);
+}
+async function infValidate(file){
+  if(!file) return 'Seleccione el archivo PDF.';
+  if(!/\.pdf$/i.test(file.name) || (file.type && file.type !== 'application/pdf')) return 'El archivo debe ser un PDF.';
+  if(file.size > INF_MAX_BYTES) return 'El PDF supera los 25 MB.';
+  const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  if(String.fromCharCode.apply(null, head) !== '%PDF-') return 'El archivo no es un PDF válido.';
+  return null;
+}
+function infOpenForm(show){
+  document.getElementById('infForm').style.display = show ? 'block' : 'none';
+  if(show){
+    document.getElementById('infTitulo').value = ''; document.getElementById('infDesc').value = '';
+    document.getElementById('infFile').value = ''; document.getElementById('infErr').textContent = '';
+    document.getElementById('infTitulo').focus();
+  }
+}
+async function infSave(){
+  if(inf.busy || !isAdmin()) return;
+  const err = document.getElementById('infErr'); err.textContent = '';
+  const titulo = document.getElementById('infTitulo').value.trim();
+  const file = document.getElementById('infFile').files[0];
+  if(!titulo){ err.textContent = 'Escriba el título del documento.'; return; }
+  const ferr = await infValidate(file); if(ferr){ err.textContent = ferr; return; }
+  inf.busy = true;
+  const btn = document.getElementById('infSave'); btn.disabled = true; btn.textContent = 'Subiendo…';
+  const path = minUuid() + '.pdf';
+  let uploaded = false;
+  try{
+    const up = await sbFetch('/storage/v1/object/informacion/' + path, { method:'POST', headers:{ 'Content-Type':'application/pdf', 'x-upsert':'false' }, body:file });
+    if(!up.ok) throw new Error('No se pudo subir el PDF.');
+    uploaded = true;
+    await callSupabaseRpc('doc_create', { p_titulo:titulo, p_descripcion:document.getElementById('infDesc').value, p_path:path, p_tamano:file.size });
+    infOpenForm(false);
+    await infEnter();
+  }catch(e){
+    if(uploaded) sbFetch('/storage/v1/object/informacion/' + path, { method:'DELETE' }).catch(()=>{});
+    err.textContent = (e && e.message) || 'No se pudo guardar.';
+  }finally{
+    inf.busy = false; btn.disabled = false; btn.textContent = 'Subir';
+  }
+}
+async function infDelete(id){
+  const it = inf.items.find(x => x.id === id); if(!it || !isAdmin()) return;
+  if(!confirm('¿Eliminar "' + it.titulo + '"? Los usuarios ya no podrán verlo ni descargarlo.')) return;
+  try{
+    const path = await callSupabaseRpc('doc_delete', { p_id:id });
+    if(path) sbFetch('/storage/v1/object/informacion/' + encodeURIComponent(path), { method:'DELETE' }).catch(()=>{});
+    if(inf.selId === id) infClearViewer();
+    await infEnter();
+  }catch(e){ alert((e && e.message) || 'No se pudo eliminar.'); }
+}
+function infReset(){
+  inf.items = [];
+  try{ infClearViewer(); }catch(e){}
+  const l = document.getElementById('infItems'); if(l) l.innerHTML = '';
+  const f = document.getElementById('infForm'); if(f) f.style.display = 'none';
+}
+document.getElementById('infItems').addEventListener('click', e=>{
+  const del = e.target.closest('[data-inf-del]');
+  if(del){ e.stopPropagation(); infDelete(del.dataset.infDel); return; }
+  const row = e.target.closest('[data-inf]'); if(row) infSelect(row.dataset.inf);
+});
+document.getElementById('infItems').addEventListener('keydown', e=>{
+  if((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.inf){ e.preventDefault(); infSelect(e.target.dataset.inf); }
+});
+document.getElementById('infAddBtn').addEventListener('click', ()=> infOpenForm(document.getElementById('infForm').style.display === 'none'));
+document.getElementById('infCancel').addEventListener('click', ()=> infOpenForm(false));
+document.getElementById('infSave').addEventListener('click', infSave);
+document.getElementById('infDl').addEventListener('click', infDownload);
+
 /* ---------- Tab / module switching (seamless, no reload) ---------- */
 function switchModule(key){
   if(!MODULES[key]) return;
@@ -3678,7 +3879,7 @@ function switchModule(key){
     subtabRow.innerHTML = '';
   }
 
-  document.querySelector('.content-inner').classList.toggle('wide', m.viewType === 'minutas' || m.viewType === 'fy27');
+  document.querySelector('.content-inner').classList.toggle('wide', m.viewType === 'minutas' || m.viewType === 'fy27' || m.viewType === 'info');
   document.getElementById('breadcrumbCurrent').textContent = m.label;
   document.getElementById('pageTitle').textContent = 'Panel de ' + m.label;
   document.getElementById('pageSub').textContent = m.subLabel;
@@ -3712,6 +3913,7 @@ function switchModule(key){
   adminView.style.display = 'none';
   document.getElementById('minutasView').style.display = 'none';
   document.getElementById('fyView').style.display = 'none';
+  document.getElementById('infView').style.display = 'none';
   fyClosePopup();
   try{ minCloseDetail(); }catch(e){ /* aún no inicializado durante la carga */ }
 
@@ -3729,6 +3931,9 @@ function switchModule(key){
   } else if(m.viewType === 'soon'){
     soonView.style.display = 'block';
     document.getElementById('soonTitle').textContent = m.label;
+  } else if(m.viewType === 'info'){
+    document.getElementById('infView').style.display = 'block';
+    infEnter();
   } else if(m.viewType === 'fy27'){
     document.getElementById('fyView').style.display = 'block';
     fyEnter();
@@ -4297,6 +4502,7 @@ function resetInMemoryData(){
   Object.keys(fileCache).forEach(k=>{ delete fileCache[k]; });
   if(typeof minReset === 'function') minReset();
   if(typeof fyReset === 'function') fyReset();
+  if(typeof infReset === 'function') infReset();
   ['homeDiagramImg','conversionDiagramImg'].forEach(id=>{ const i = document.getElementById(id); if(i){ i.removeAttribute('src'); i.style.display = 'none'; } });
   if(newsList) newsList.innerHTML = '';
   if(newsAdminList) newsAdminList.innerHTML = '';
